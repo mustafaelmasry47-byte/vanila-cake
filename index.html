@@ -1159,6 +1159,8 @@ function addToCart(name, price) {
 
 function updateCart() {
 
+  try { localStorage.setItem('vanillaCakeCart', JSON.stringify(cart)); } catch (error) { /* Storage is optional. */ }
+
   const cartItems =
     document.getElementById('cartItems');
 
