@@ -991,3 +991,56 @@ body.cart-open{
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+
+/* =========================
+   SUPABASE REVIEWS + ADMIN
+========================== */
+.review-form,.admin-login{
+  max-width:620px;
+  margin:0 auto 35px;
+  padding:24px;
+  display:grid;
+  gap:10px;
+  border:1px solid #e8e5e0;
+  border-radius:20px;
+  background:#fff;
+}
+.review-form label,.admin-login label{font-weight:700;font-size:14px}
+.review-form input,.review-form select,.review-form textarea,
+.admin-login input,.admin-variant-row input,.admin-add-variant input{
+  width:100%;min-width:0;padding:11px 13px;border:1px solid #ddd;
+  border-radius:10px;background:#fff;font:inherit;
+}
+.review-form textarea{min-height:110px;resize:vertical}
+.review-form button{justify-self:start}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.review-card,.admin-review,.admin-product{
+  padding:18px;border:1px solid #e8e5e0;border-radius:16px;background:#fff;
+}
+.review-card p,.admin-review p{margin-top:8px;color:#555;overflow-wrap:anywhere}
+.review-stars{color:#c58a35;letter-spacing:2px;margin-top:5px}
+.admin-link{display:inline-block;margin-top:10px;color:#888;font-size:12px;text-decoration:underline}
+.admin-panel{background:#f4f0ea;border-radius:24px;margin-bottom:45px}
+.admin-panel[hidden],#adminDashboard[hidden],#adminLoginForm[hidden]{display:none!important}
+.admin-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.admin-topline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.admin-subtitle{margin:30px 0 15px}
+.admin-product{margin-bottom:14px}
+.admin-product h4{margin-bottom:12px}
+.admin-variant-row,.admin-add-variant{
+  display:grid;grid-template-columns:minmax(0,1fr) 120px 70px;gap:8px;
+  margin:8px 0;align-items:center;
+}
+.admin-save,.admin-delete{
+  border:0;border-radius:9px;padding:10px 12px;font:inherit;font-weight:700;
+  cursor:pointer;background:#171717;color:#fff;
+}
+.admin-delete{background:#9d3030}
+.review-status{display:inline-block;margin-inline-start:10px;padding:3px 8px;border-radius:20px;background:#eee;font-size:12px}
+@media(max-width:800px){
+  .reviews-grid{grid-template-columns:1fr}
+  .admin-variant-row,.admin-add-variant{grid-template-columns:minmax(0,1fr) 90px 64px}
+  .admin-panel{padding:60px 5%}
+  .admin-topline{align-items:flex-start;flex-direction:column}
+}
