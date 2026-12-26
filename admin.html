@@ -49,6 +49,7 @@
     <div class="admin-actions">
       <button class="btn primary" type="submit">تسجيل الدخول</button>
       <button class="btn ghost" id="adminSignup" type="button">إنشاء حساب</button>
+      <button class="btn ghost" id="adminResendConfirmation" type="button">إعادة إرسال رسالة التأكيد</button>
     </div>
     <p id="adminMessage" class="small admin-notice" role="status"></p>
   </form>
@@ -135,6 +136,21 @@ async function handleAdminSignup(){
   showAdminMessage('تم إنشاء الحساب. راجع بريدك لتأكيده، وبعدها ارجع وسجّل الدخول.');
 }
 
+async function handleResendConfirmation(){
+  const email=document.getElementById('adminEmail').value.trim();
+  if(!email){
+    showAdminMessage('اكتب البريد الإلكتروني الأول.');
+    return;
+  }
+  showAdminMessage('جارٍ طلب إعادة إرسال رسالة التأكيد...');
+  const {error}=await supabaseClient.auth.resend({type:'signup',email});
+  if(error){
+    showAdminMessage('تعذر إعادة الإرسال: '+error.message);
+    return;
+  }
+  showAdminMessage('تم طلب إعادة إرسال رسالة التأكيد. راجع الوارد والرسائل غير المرغوب فيها.');
+}
+
 async function loadAdminProducts(){
   const host=document.getElementById('adminProducts');
   const {data,error}=await supabaseClient.from('products')
@@ -216,6 +232,7 @@ async function loadAdminReviews(){
 
 document.getElementById('adminLoginForm').addEventListener('submit',handleAdminLogin);
 document.getElementById('adminSignup').addEventListener('click',handleAdminSignup);
+document.getElementById('adminResendConfirmation').addEventListener('click',handleResendConfirmation);
 document.getElementById('adminLogout').addEventListener('click',async()=>{
   await supabaseClient.auth.signOut();
   document.getElementById('adminDashboard').hidden=true;
