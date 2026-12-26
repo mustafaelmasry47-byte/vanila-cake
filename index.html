@@ -1103,6 +1103,7 @@ function updateFlavorPrices(select) {
     const size = sizeLabels[index];
     button.textContent = size ? `${size} — ${price} جنيه` : `${price} جنيه`;
     button.dataset.price = price;
+    button.dataset.size = size || '';
     button.setAttribute('aria-label', size ? `${size} بسعر ${price} جنيه` : `${price} جنيه`);
     button.onclick = function () {
       addFlavorItem(this);
@@ -1125,7 +1126,8 @@ function addFlavorItem(button) {
     return;
   }
 
-  addToCart(`${title} - ${flavor}`, price);
+  const size = button.dataset.size ? ` (${button.dataset.size})` : '';
+  addToCart(`${title} - ${flavor}${size}`, price);
 }
 
 
