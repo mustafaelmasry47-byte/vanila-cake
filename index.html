@@ -405,7 +405,7 @@
   </button>
 
 
-  <nav id="nav">
+  <nav id="nav" aria-label="القائمة الرئيسية">
 
     <a href="#home" onclick="closeMenu()">
       الرئيسية
@@ -882,17 +882,23 @@
 <div
   id="cart"
   class="cart"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="cartTitle"
+  aria-hidden="true"
 >
 
   <button
     class="cart-close"
+    type="button"
+    aria-label="إغلاق سلة المشتريات"
     onclick="closeCart()"
   >
     ✕
   </button>
 
 
-  <h2>
+  <h2 id="cartTitle">
     🛒 سلة المشتريات
   </h2>
 
@@ -934,13 +940,18 @@
 <!-- زر السلة -->
 
 <button
+  id="cartTrigger"
   class="cart-button"
+  type="button"
+  aria-label="فتح سلة المشتريات"
+  aria-controls="cart"
+  aria-expanded="false"
   onclick="openCart()"
 >
 
   🛒
 
-  <span id="cartCount">
+  <span id="cartCount" aria-live="polite" aria-atomic="true">
     0
   </span>
 
@@ -1208,49 +1219,35 @@ function updateCart() {
       'cart-item';
 
 
-    element.innerHTML = `
-
-      <div>
-
-        <h3>
-          ${item.name}
-        </h3>
-
-        <p>
-          ${item.price} جنيه
-        </p>
-
-        <div class="quantity">
-
-          <button
-            onclick="changeQuantity(${index}, -1)"
-          >
-            −
-          </button>
-
-          <span>
-            ${item.quantity}
-          </span>
-
-          <button
-            onclick="changeQuantity(${index}, 1)"
-          >
-            +
-          </button>
-
-        </div>
-
-      </div>
-
-
-      <button
-        class="remove-item"
-        onclick="removeFromCart(${index})"
-      >
-        🗑️
-      </button>
-
-    `;
+    const details = document.createElement('div');
+    const itemTitle = document.createElement('h3');
+    itemTitle.textContent = item.name;
+    const itemPrice = document.createElement('p');
+    itemPrice.textContent = item.price + ' جنيه';
+    const quantityControls = document.createElement('div');
+    quantityControls.className = 'quantity';
+    const decreaseButton = document.createElement('button');
+    decreaseButton.type = 'button';
+    decreaseButton.textContent = '−';
+    decreaseButton.setAttribute('aria-label', 'تقليل كمية ' + item.name);
+    decreaseButton.addEventListener('click', () => changeQuantity(index, -1));
+    const quantityValue = document.createElement('span');
+    quantityValue.textContent = item.quantity;
+    quantityValue.setAttribute('aria-label', 'الكمية');
+    const increaseButton = document.createElement('button');
+    increaseButton.type = 'button';
+    increaseButton.textContent = '+';
+    increaseButton.setAttribute('aria-label', 'زيادة كمية ' + item.name);
+    increaseButton.addEventListener('click', () => changeQuantity(index, 1));
+    quantityControls.append(decreaseButton, quantityValue, increaseButton);
+    details.append(itemTitle, itemPrice, quantityControls);
+    const removeButton = document.createElement('button');
+    removeButton.type = 'button';
+    removeButton.className = 'remove-item';
+    removeButton.textContent = '🗑️';
+    removeButton.setAttribute('aria-label', 'حذف ' + item.name + ' من السلة');
+    removeButton.addEventListener('click', () => removeFromCart(index));
+    element.append(details, removeButton);
 
 
     cartItems.appendChild(element);
@@ -1309,6 +1306,10 @@ function openCart() {
     .classList
     .add('open');
 
+  document.body.classList.add('cart-open');
+  document.getElementById('cart').setAttribute('aria-hidden', 'false');
+  document.getElementById('cartTrigger').setAttribute('aria-expanded', 'true');
+  document.querySelector('.cart-close').focus();
 
   document
     .getElementById('cartOverlay')
@@ -1327,6 +1328,10 @@ function closeCart() {
     .classList
     .remove('open');
 
+  document.body.classList.remove('cart-open');
+  document.getElementById('cart').setAttribute('aria-hidden', 'true');
+  document.getElementById('cartTrigger').setAttribute('aria-expanded', 'false');
+  document.getElementById('cartTrigger').focus();
 
   document
     .getElementById('cartOverlay')
@@ -1397,6 +1402,14 @@ function checkoutWhatsApp() {
 
 }
 
+
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') {
+    const panel = document.getElementById('cart');
+    if (panel && panel.classList.contains('open')) closeCart();
+    closeMenu();
+  }
+});
 
 /* =========================
    CLICK SOUND
