@@ -521,204 +521,7 @@
   </div>
 
 
-  <div class="products">
-
-    <!-- CAKES -->
-    <article class="product" data-type="cakes">
-      <div class="product-image"><img src="https://d3nrav7vo3lya8.cloudfront.net/profile_photos/cake/143p.webp" alt="تورتة عيد ميلاد مزينة بالشموع" loading="lazy"></div>
-      <div>
-        <h3>تورتة</h3>
-        <p>السعر حسب التصميم والمقاس.</p>
-        <button class="cake-whatsapp" type="button" onclick="orderWhatsApp('تورتة - السعر حسب الديزاين والمقاس')">💬 اطلب على واتساب</button>
-      </div>
-    </article>
-
-    <!-- CASSEROLE -->
-    <article class="product" data-type="casseroles">
-      <div class="product-image"><img src="https://images.deliveryhero.io/image/global-menu-service/HF_EG/vendor/503817/product/f9c07609-680d-45e3-91eb-13fbb5e8cc63.jpg" alt="حلوى شوكولاتة داخل طبق فخار" loading="lazy"></div>
-      <div>
-        <h3>طاجن</h3>
-        <p>اختار الطعم ثم اختار السعر.</p>
-        <select class="flavor-select" aria-label="اختار طعم الطاجن" onchange="updateFlavorPrices(this)">
-          <option value="" selected disabled>اختار الطعم</option>
-          <option value="شوكليت" data-prices="55,60">شوكليت</option>
-          <option value="أوريو" data-prices="60,65">أوريو</option>
-          <option value="كراميل" data-prices="55,60">كراميل</option>
-          <option value="فراولة" data-prices="55,60">فراولة</option>
-          <option value="لوتس" data-prices="55,60">لوتس</option>
-          <option value="مانجا" data-prices="55,60">مانجا</option>
-          <option value="لبن" data-prices="55,60">لبن</option>
-          <option value="بلو بيري" data-prices="55,60">بلو بيري</option>
-          <option value="كيندر" data-prices="60,65">كيندر</option>
-          <option value="فيريرو" data-prices="60,65">فيريرو</option>
-          <option value="رافيلو" data-prices="60,65">رافيلو</option>
-          <option value="نوتيلا" data-prices="60,65">نوتيلا</option>
-          <option value="وايت شوكليت" data-prices="60,65">وايت شوكليت</option>
-          <option value="بيستاشيو" data-prices="70">بيستاشيو</option>
-        </select>
-        <div class="price-options"></div>
-      </div>
-    </article>
-
-    <!-- MILTON CAKE -->
-    <article class="product" data-type="cakes">
-      <div class="product-image"><img src="https://www.theramekin.cafe/lovable-uploads/ca01ad3d-29ac-4c59-a045-64fa3274602b.png" alt="ميلتون كيك شوكولاتة كامل بحشوة سائلة" loading="lazy"></div>
-      <div>
-        <h3>ميلتون كيك</h3>
-        <p>اختار الطعم ثم اختار السعر.</p>
-        <select class="flavor-select" aria-label="اختار طعم الميلتون كيك" onchange="updateFlavorPrices(this)">
-          <option value="" selected disabled>اختار الطعم</option>
-          <option value="شوكليت" data-prices="60,70,80">شوكليت</option>
-          <option value="دارك شوكليت" data-prices="70,80,90">دارك شوكليت</option>
-          <option value="لوتس" data-prices="70,80,90">لوتس</option>
-        </select>
-        <div class="price-options"></div>
-      </div>
-    </article>
-
-    <!-- CUPS - ONE CARD -->
-    <article class="product" data-type="cups">
-      <div class="product-image"><img src="https://images.unsplash.com/photo-1634586130939-4920e3f7bdcb?auto=format&fit=crop&w=900&q=85" alt="كوب حلى بطبقات" loading="lazy"></div>
-      <div>
-        <h3>كوب</h3>
-        <p>اختار الطعم ثم اختار السعر.</p>
-        <select class="flavor-select" aria-label="اختار طعم الكب" onchange="updateFlavorPrices(this)">
-          <option value="" selected disabled>اختار الطعم</option>
-          <option value="شوكليت" data-prices="35,40">شوكليت</option>
-          <option value="كراميل" data-prices="35,40">كراميل</option>
-          <option value="فراولة" data-prices="35,40">فراولة</option>
-          <option value="لوتس" data-prices="35,40">لوتس</option>
-          <option value="مانجا" data-prices="35,40">مانجا</option>
-          <option value="لبن" data-prices="35,40">لبن</option>
-          <option value="بلو بيري" data-prices="35,40">بلو بيري</option>
-          <option value="كيندر" data-prices="40,45">كيندر</option>
-          <option value="نوتيلا" data-prices="40,45">نوتيلا</option>
-          <option value="فيريرو" data-prices="40,45">فيريرو</option>
-          <option value="رافيلو" data-prices="40,45">رافيلو</option>
-          <option value="وايت شوكليت" data-prices="40,45">وايت شوكليت</option>
-          <option value="أوريو" data-prices="45">أوريو</option>
-          <option value="بيستاشيو" data-prices="50">بيستاشيو</option>
-          <option value="سنيكرز" data-prices="55">سنيكرز</option>
-        </select>
-        <div class="price-options"></div>
-      </div>
-    </article>
-
-    <!-- DONUTS - ONE CARD -->
-    <article class="product" data-type="donuts">
-      <div class="product-image"><img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=900&q=85" alt="دوناتس بالشوكولاتة" loading="lazy"></div>
-      <div>
-        <h3>دوناتس</h3>
-        <p>اختار الطعم ثم اختار السعر.</p>
-        <select class="flavor-select" aria-label="اختار طعم الدوناتس" onchange="updateFlavorPrices(this)">
-          <option value="" selected disabled>اختار الطعم</option>
-          <option value="جيلي" data-prices="35">جيلي</option>
-          <option value="كلاسيك" data-prices="35">كلاسيك</option>
-          <option value="كلاسيك كراميل" data-prices="35">كلاسيك كراميل</option>
-          <option value="سكر وقرفة" data-prices="35">سكر وقرفة</option>
-          <option value="وايت شوكليت" data-prices="45">وايت شوكليت</option>
-          <option value="لوتس" data-prices="45">لوتس</option>
-          <option value="نوتيلا" data-prices="45">نوتيلا</option>
-          <option value="رافيلو" data-prices="50">رافيلو</option>
-          <option value="فيريرو" data-prices="50">فيريرو</option>
-          <option value="كيندر" data-prices="50">كيندر</option>
-          <option value="أوريو وايت شوكليت" data-prices="50">أوريو وايت شوكليت</option>
-          <option value="بلوبيري" data-prices="50">بلوبيري</option>
-          <option value="بيستاشيو" data-prices="55">بيستاشيو</option>
-        </select>
-        <div class="price-options"></div>
-      </div>
-    </article>
-
-    <!-- DONUT MIX -->
-
-    <!-- CINNABON - ONE CARD -->
-    <article class="product" data-type="cinnabon">
-      <div class="product-image"><img src="https://images.unsplash.com/photo-1670843622929-8c748ce1b067?auto=format&fit=crop&w=900&q=85" alt="سينابون" loading="lazy"></div>
-      <div>
-        <h3>سينابون</h3>
-        <p>اختار الطعم ثم أضفه للسلة.</p>
-        <select class="flavor-select" aria-label="اختار طعم السينابون" onchange="updateFlavorPrices(this)">
-          <option value="" selected disabled>اختار الطعم</option>
-          <option value="كلاسيك" data-prices="70">كلاسيك</option>
-          <option value="شوكولاتة" data-prices="80">شوكولاتة</option>
-          <option value="كراميل" data-prices="80">كراميل</option>
-          <option value="لوتس" data-prices="80">لوتس</option>
-          <option value="نوتيلا" data-prices="80">نوتيلا</option>
-          <option value="بلوبيري" data-prices="100">بلوبيري</option>
-          <option value="كيندر" data-prices="100">كيندر</option>
-          <option value="بيستاشيو" data-prices="100">بيستاشيو</option>
-        </select>
-        <div class="price-options"></div>
-      </div>
-    </article>
-
-    <!-- DONUT MIXES -->
-    <article class="product flavor-product" data-type="donuts">
-      <div class="product-image"><img src="https://images.unsplash.com/photo-1618411640026-24e40dcde1ab?auto=format&fit=crop&w=900&q=85" alt="تشكيلة دوناتس" loading="lazy"></div>
-      <div>
-        <h3>مكسات الدوناتس</h3>
-        <p>اختار المكس اللي تحبه.</p>
-        <select class="flavor-select" aria-label="اختار مكس الدوناتس" onchange="updateFlavorPrices(this)">
-          <option value="" selected disabled>اختار المكس</option>
-          <option value="أوريو + دارك شوكليت" data-prices="50">أوريو + دارك شوكليت</option>
-          <option value="سنيكرز" data-prices="50">سنيكرز</option>
-          <option value="لوتس + نوتيلا" data-prices="50">لوتس + نوتيلا</option>
-          <option value="وايت شوكليت + بيستاشيو" data-prices="60">وايت شوكليت + بيستاشيو</option>
-        </select>
-        <div class="price-options"></div>
-      </div>
-    </article>
-
-    <!-- NAWAEM -->
-    <article class="product" data-type="nawaem">
-      <div class="product-image"><img src="https://mrbakeregypt.com/cdn/shop/files/a8bac668f7e0b4809fa624abade3c0be_c9cc761b-3c63-4c89-b48e-614b061e6dd3_2048x.jpg?v=1770801679" alt="بوكس متنوع من كحك وبسكويت العيد" loading="lazy"></div>
-      <div>
-        <h3>النواعم</h3>
-        <p>اختار الصنف ثم اختار السعر.</p>
-        <select class="flavor-select" aria-label="اختار صنف النواعم" onchange="updateFlavorPrices(this)">
-          <option value="" selected disabled>اختار الصنف</option>
-          <option value="بسكوت قهوة" data-prices="350">بسكوت قهوة</option>
-          <option value="كيك سادة / سمنة بلدي" data-prices="220,320">كيك سادة / سمنة بلدي</option>
-          <option value="كيك عبوة / ملبن" data-prices="250">كيك عبوة / ملبن</option>
-          <option value="غريبة سادة / مكسرات" data-prices="220,270">غريبة سادة / مكسرات</option>
-          <option value="بسكوت نشادر / برتقال" data-prices="230,250">بسكوت نشادر / برتقال</option>
-          <option value="سابليه عادي" data-prices="350">سابليه عادي</option>
-          <option value="سابليه سبيشيال" data-prices="420">سابليه سبيشيال</option>
-          <option value="سابليه بيستاشيو ورازبيري" data-prices="450">سابليه بيستاشيو ورازبيري</option>
-          <option value="بيتي فور" data-prices="300,350">بيتي فور</option>
-          <option value="بسكوت زبدة" data-prices="400">بسكوت زبدة</option>
-          <option value="لانكشير" data-prices="270">اللانكشير</option>
-          <option value="بسكوت ليمون" data-prices="300,350">بسكوت ليمون</option>
-          <option value="معمول" data-prices="270">معمول</option>
-          <option value="كوكيز" data-prices="300">كوكيز</option>
-          <option value="كيلو مشكل" data-prices="350">كيلو مشكل</option>
-          <option value="قرقايش" data-prices="210">قرقايش</option>
-        </select>
-        <div class="price-options"></div>
-      </div>
-    </article>
-
-    <!-- DESSERTS -->
-    <article class="product" data-type="desserts"><div class="product-image"><img src="https://images.unsplash.com/photo-1599785209758-243af93bd074?auto=format&fit=crop&w=900&q=85" alt="كب كيك مزين" loading="lazy"></div><div><h3>كب كيك</h3><p>دستة 12 قطعة.</p><b>350 جنيه</b><button class="add-cart" onclick="addToCart('كب كيك - 12 قطعة',350)">🛒 أضف للسلة</button></div></article>
-    <article class="product" data-type="desserts"><div class="product-image"><img src="https://images.unsplash.com/photo-1625876981820-be17a6807189?auto=format&fit=crop&w=900&q=85" alt="كوكيز" loading="lazy"></div><div><h3>كوكيز</h3><p>مخبوزة طازجة بقوام غني.</p><b>400 جنيه</b><button class="add-cart" onclick="addToCart('كوكيز - كيلو',400)">🛒 أضف للسلة</button></div></article>
-
-    <!-- SPECIAL -->
-    <article class="product" data-type="special">
-      <div class="product-image"><img src="https://images.unsplash.com/photo-1618411640026-24e40dcde1ab?auto=format&fit=crop&w=900&q=85" alt="تشكيلة حلويات" loading="lazy"></div>
-      <div>
-        <h3>بوكس السهرة</h3>
-        <p>3 بانبوين + 4 دونات.</p>
-        <b>250 جنيه</b>
-        <button class="add-cart" onclick="addToCart('بوكس السهرة - 3 بانبوين + 4 دونات',250)">🛒 أضف للسلة</button>
-      </div>
-    </article>
-    <article class="product" data-type="special"><div class="product-image"><img src="https://mademart.co/cdn/shop/files/u5844681592_dark_chocolate_90_--v_6.1_14eef800-ac35-4664-96c7-e7d6cf7e584f_1.png?crop=center&height=1126&v=1737596713&width=1024" alt="ألواح شوكولاتة بالحليب" loading="lazy"></div><div><h3>شوكولاتة</h3><p>تشكيلة شوكولاتة حسب الطلب.</p><b>حسب الطلب</b><button class="add-cart" onclick="orderWhatsApp('شوكولاتة')">💬 اطلب على واتساب</button></div></article>
-    <article class="product" data-type="special"><div class="product-image"><img src="https://cdn1.igp.com/f_auto%2Cq_auto%2Ct_pnopt20prodlp/products/p-premium-gourmet-sweets-gift-box-150397-m.jpg" alt="بوكس مناسبات يضم تشكيلة من الحلويات" loading="lazy"></div><div><h3>بوكس مناسبات</h3><p>بوكس هدايا مناسب للمناسبات والاحتفالات.</p><b>اسألنا عن التفاصيل</b><button class="add-cart" onclick="orderWhatsApp('بوكس مناسبات')">💬 اطلب على واتساب</button></div></article>
-
-  </div>
-
-</section>
+  <div class="products" id="productsGrid"><p id="menuLoading">بنحمّل المنيو...</p></div>
 
 
 <!-- =========================
@@ -843,6 +646,32 @@
 </section>
 
 
+
+<section id="reviews" class="section reviews-section">
+  <div class="section-title">
+    <span>YOUR FEEDBACK</span>
+    <h2>آراء عملائنا ❤️</h2>
+    <p>شاركنا رأيك في تجربتك. التقييم هيظهر بعد مراجعته.</p>
+  </div>
+  <form id="reviewForm" class="review-form">
+    <label for="reviewName">اسمك</label>
+    <input id="reviewName" maxlength="80" required placeholder="اكتب اسمك">
+    <label for="reviewRating">تقييمك</label>
+    <select id="reviewRating" required>
+      <option value="5">5 نجوم ⭐⭐⭐⭐⭐</option>
+      <option value="4">4 نجوم ⭐⭐⭐⭐</option>
+      <option value="3">3 نجوم ⭐⭐⭐</option>
+      <option value="2">نجمتين ⭐⭐</option>
+      <option value="1">نجمة ⭐</option>
+    </select>
+    <label for="reviewComment">رأيك</label>
+    <textarea id="reviewComment" maxlength="1200" required placeholder="احكيلنا عن تجربتك"></textarea>
+    <button class="btn primary" type="submit">إرسال التقييم</button>
+    <p id="reviewMessage" class="small" role="status"></p>
+  </form>
+  <div id="approvedReviews" class="reviews-grid"><p>بنحمّل التقييمات...</p></div>
+</section>
+
 </main>
 
 
@@ -860,9 +689,36 @@
   <p>
     © 2026 Vanilla Cake — All Rights Reserved
   </p>
+  <a class="admin-link" href="#admin" id="openAdmin">إدارة الموقع</a>
 
 </footer>
 
+
+
+<section id="adminPanel" class="section admin-panel" hidden>
+  <div class="section-title">
+    <span>PRIVATE AREA</span>
+    <h2>لوحة إدارة Vanilla Cake</h2>
+    <p>الدخول للحساب المصرّح له فقط.</p>
+  </div>
+  <form id="adminLoginForm" class="admin-login">
+    <label for="adminEmail">البريد الإلكتروني</label>
+    <input id="adminEmail" type="email" autocomplete="username" required>
+    <label for="adminPassword">كلمة المرور</label>
+    <input id="adminPassword" type="password" autocomplete="current-password" required>
+    <div class="admin-actions">
+      <button class="btn primary" type="submit">تسجيل الدخول</button>
+      <button class="btn ghost" id="adminSignup" type="button">إنشاء حساب</button>
+    </div>
+    <p id="adminMessage" class="small" role="status"></p>
+  </form>
+  <div id="adminDashboard" hidden>
+    <div class="admin-topline"><h3>إدارة المنتجات والأسعار</h3><button class="btn ghost" id="adminLogout" type="button">تسجيل الخروج</button></div>
+    <div id="adminProducts"></div>
+    <h3 class="admin-subtitle">التقييمات</h3>
+    <div id="adminReviews"></div>
+  </div>
+</section>
 
 <!-- =========================
      CART
@@ -968,8 +824,12 @@
      JAVASCRIPT
 ========================== -->
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 
+const SUPABASE_URL = "https://fizduaubunnfizttjzva.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_b6PFo_vjwJdCoP-lvYKuFA_c733D9jM";
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
 /* =========================
    MENU
@@ -1026,7 +886,7 @@ function filterMenu(type, button) {
 
 
       card.style.display =
-        show ? 'grid' : 'none';
+        show ? '' : 'none';
 
     });
 
@@ -1600,6 +1460,283 @@ document.addEventListener(
 );
 
 updateCart();
+
+/* =========================
+   SUPABASE MENU + REVIEWS
+========================== */
+const categoryNames = {
+  cakes: 'كيك', casseroles: 'طواجن', cups: 'Cups', donuts: 'Donuts',
+  cinnabon: 'Cinnabon', desserts: 'كب كيك و كوكيز', nawaem: 'النواعم', special: 'مميز'
+};
+
+function makeElement(tag, className, textContent) {
+  const el = document.createElement(tag);
+  if (className) el.className = className;
+  if (textContent !== undefined) el.textContent = textContent;
+  return el;
+}
+
+function renderProductCard(product) {
+  const card = makeElement('article','product');
+  card.dataset.type = product.category;
+  if (product.image_url) {
+    const imageWrap = makeElement('div','product-image');
+    const image = document.createElement('img');
+    image.src = product.image_url;
+    image.alt = product.name;
+    image.loading = 'lazy';
+    imageWrap.appendChild(image);
+    card.appendChild(imageWrap);
+  }
+  const content = makeElement('div');
+  content.appendChild(makeElement('h3','',product.name));
+  if (product.description) content.appendChild(makeElement('p','',product.description));
+  const variants = (product.product_variants || []).filter(v => v.is_active !== false)
+    .sort((a,b) => a.sort_order-b.sort_order);
+  if (!variants.length) {
+    const button = makeElement('button','cake-whatsapp','💬 اطلب على واتساب');
+    button.type = 'button';
+    button.addEventListener('click', () => orderWhatsApp(product.name));
+    content.appendChild(button);
+  } else if (variants.length === 1) {
+    const variant = variants[0];
+    content.appendChild(makeElement('b','',Number(variant.price).toLocaleString('en-US')+' جنيه'));
+    const button = makeElement('button','add-cart','🛒 أضف للسلة');
+    button.type = 'button';
+    button.addEventListener('click', () => addToCart(product.name+' - '+variant.name,Number(variant.price)));
+    content.appendChild(button);
+  } else {
+    const groups = new Map();
+    variants.forEach(v => {
+      const match = v.name.match(/^(.*) - (S|M|XL)$/);
+      const flavor = match ? match[1] : v.name;
+      if (!groups.has(flavor)) groups.set(flavor,[]);
+      groups.get(flavor).push(v);
+    });
+    const select = makeElement('select','flavor-select');
+    select.setAttribute('aria-label','اختار من '+product.name);
+    const placeholder = document.createElement('option');
+    placeholder.value = '';
+    placeholder.disabled = true;
+    placeholder.selected = true;
+    placeholder.textContent = 'اختار الطعم أو الصنف';
+    select.appendChild(placeholder);
+    groups.forEach((items,flavor) => {
+      const option = document.createElement('option');
+      option.value = flavor;
+      option.textContent = flavor;
+      option.dataset.prices = items.map(v => Number(v.price)).join(',');
+      select.appendChild(option);
+    });
+    select.addEventListener('change',() => updateFlavorPrices(select));
+    content.appendChild(select);
+    content.appendChild(makeElement('div','price-options'));
+  }
+  card.appendChild(content);
+  return card;
+}
+
+async function loadProducts() {
+  const grid = document.getElementById('productsGrid');
+  try {
+    const {data,error} = await supabaseClient.from('products')
+      .select('id,name,category,description,image_url,sort_order,product_variants(id,name,price,sort_order,is_active)')
+      .eq('is_active',true).order('sort_order');
+    if (error) throw error;
+    grid.replaceChildren();
+    (data || []).forEach(product => grid.appendChild(renderProductCard(product)));
+    if (!data || !data.length) grid.textContent = 'المنيو بيتجهز حاليًا.';
+  } catch (error) {
+    console.error('Menu load failed:',error);
+    grid.textContent = 'حصلت مشكلة في تحميل المنيو. حاول تفتح الصفحة تاني.';
+  }
+}
+
+async function loadApprovedReviews() {
+  const host = document.getElementById('approvedReviews');
+  try {
+    const {data,error} = await supabaseClient.from('reviews')
+      .select('customer_name,rating,comment,created_at')
+      .eq('status','approved').order('created_at',{ascending:false}).limit(30);
+    if (error) throw error;
+    host.replaceChildren();
+    if (!data || !data.length) { host.textContent = 'لسه مفيش تقييمات منشورة.'; return; }
+    data.forEach(review => {
+      const card = makeElement('article','review-card');
+      card.appendChild(makeElement('strong','',review.customer_name));
+      card.appendChild(makeElement('div','review-stars','★'.repeat(review.rating)+'☆'.repeat(5-review.rating)));
+      card.appendChild(makeElement('p','',review.comment));
+      host.appendChild(card);
+    });
+  } catch (error) {
+    console.error('Reviews load failed:',error);
+    host.textContent = 'تعذر تحميل التقييمات حاليًا.';
+  }
+}
+
+document.getElementById('reviewForm').addEventListener('submit',async event => {
+  event.preventDefault();
+  const message = document.getElementById('reviewMessage');
+  message.textContent = 'جارٍ إرسال التقييم...';
+  const payload = {
+    customer_name: document.getElementById('reviewName').value.trim(),
+    rating: Number(document.getElementById('reviewRating').value),
+    comment: document.getElementById('reviewComment').value.trim(),
+    status: 'pending'
+  };
+  const {error} = await supabaseClient.from('reviews').insert(payload);
+  if (error) { message.textContent = 'حصلت مشكلة أثناء الإرسال. حاول تاني.'; console.error(error); return; }
+  event.target.reset();
+  message.textContent = 'تم استلام تقييمك، وهيظهر بعد المراجعة. شكرًا ليك ❤️';
+});
+
+function showAdminMessage(message) {
+  document.getElementById('adminMessage').textContent = message;
+}
+
+async function verifyAdmin() {
+  let {data,error} = await supabaseClient.rpc('is_admin');
+  if (error) throw error;
+  if (data === true) return true;
+  const claim = await supabaseClient.rpc('claim_admin');
+  if (claim.error) throw claim.error;
+  const check = await supabaseClient.rpc('is_admin');
+  if (check.error) throw check.error;
+  return check.data === true;
+}
+
+async function handleAdminLogin(event) {
+  event.preventDefault();
+  showAdminMessage('جارٍ تسجيل الدخول...');
+  const email = document.getElementById('adminEmail').value.trim();
+  const password = document.getElementById('adminPassword').value;
+  const {error} = await supabaseClient.auth.signInWithPassword({email,password});
+  if (error) { showAdminMessage('بيانات الدخول غير صحيحة أو الحساب غير مؤكد.'); return; }
+  try {
+    if (!await verifyAdmin()) {
+      await supabaseClient.auth.signOut();
+      showAdminMessage('الحساب اتسجل، لكنه مش مفعّل كمدير للموقع حتى الآن.');
+      return;
+    }
+    document.getElementById('adminLoginForm').hidden = true;
+    document.getElementById('adminDashboard').hidden = false;
+    showAdminMessage('');
+    await Promise.all([loadAdminProducts(),loadAdminReviews()]);
+  } catch (error) {
+    console.error(error);
+    showAdminMessage('تعذر التحقق من صلاحية المدير.');
+  }
+}
+
+async function handleAdminSignup() {
+  const email = document.getElementById('adminEmail').value.trim();
+  const password = document.getElementById('adminPassword').value;
+  if (!email || password.length < 8) {
+    showAdminMessage('اكتب البريد الإلكتروني وكلمة مرور 8 أحرف على الأقل.');
+    return;
+  }
+  const {error} = await supabaseClient.auth.signUp({email,password});
+  if (error) { showAdminMessage('تعذر إنشاء الحساب: '+error.message); return; }
+  showAdminMessage('تم إنشاء الحساب. راجع بريدك لتأكيده، وبعد تفعيل بريد المدير المصرّح له تقدر تسجل الدخول.');
+}
+
+async function loadAdminProducts() {
+  const host = document.getElementById('adminProducts');
+  const {data,error} = await supabaseClient.from('products')
+    .select('id,name,category,product_variants(id,name,price,sort_order)')
+    .order('sort_order');
+  if (error) { host.textContent='تعذر تحميل المنتجات.'; return; }
+  host.replaceChildren();
+  data.forEach(product => {
+    const box = makeElement('div','admin-product');
+    box.appendChild(makeElement('h4','',product.name));
+    (product.product_variants || []).sort((a,b)=>a.sort_order-b.sort_order).forEach(variant => {
+      const row = makeElement('div','admin-variant-row');
+      const name = document.createElement('input');
+      name.value = variant.name; name.setAttribute('aria-label','اسم الطعم أو الحجم');
+      const price = document.createElement('input');
+      price.type='number'; price.min='0'; price.step='0.01'; price.value=variant.price;
+      price.setAttribute('aria-label','السعر بالجنيه');
+      const save = makeElement('button','admin-save','حفظ');
+      save.type='button';
+      save.addEventListener('click',async()=>{
+        const {error:saveError}=await supabaseClient.from('product_variants')
+          .update({name:name.value.trim(),price:Number(price.value),updated_at:new Date().toISOString()})
+          .eq('id',variant.id);
+        if (saveError) alert('تعذر حفظ التعديل. راجع البيانات وحاول تاني.');
+        else { save.textContent='تم'; setTimeout(()=>save.textContent='حفظ',1300); }
+      });
+      row.append(name,price,save); box.appendChild(row);
+    });
+    const addRow=makeElement('form','admin-add-variant');
+    const newName=document.createElement('input'); newName.placeholder='طعم / حجم جديد'; newName.required=true;
+    const newPrice=document.createElement('input'); newPrice.type='number'; newPrice.min='0'; newPrice.step='0.01'; newPrice.placeholder='السعر'; newPrice.required=true;
+    const add=makeElement('button','admin-save','إضافة سعر'); add.type='submit';
+    addRow.append(newName,newPrice,add);
+    addRow.addEventListener('submit',async e=>{
+      e.preventDefault();
+      const {error:addError}=await supabaseClient.from('product_variants').insert({
+        product_id:product.id,name:newName.value.trim(),price:Number(newPrice.value),
+        sort_order:(product.product_variants || []).length
+      });
+      if(addError) alert('تعذر إضافة السعر.'); else await loadAdminProducts();
+    });
+    box.appendChild(addRow); host.appendChild(box);
+  });
+}
+
+async function loadAdminReviews() {
+  const host=document.getElementById('adminReviews');
+  const {data,error}=await supabaseClient.from('reviews')
+    .select('id,customer_name,rating,comment,status,created_at')
+    .order('created_at',{ascending:false}).limit(100);
+  if(error){host.textContent='تعذر تحميل التقييمات.';return;}
+  host.replaceChildren();
+  if(!data.length){host.textContent='مفيش تقييمات لحد دلوقتي.';return;}
+  data.forEach(review=>{
+    const card=makeElement('article','admin-review');
+    card.appendChild(makeElement('strong','',review.customer_name+' — '+review.rating+'/5'));
+    card.appendChild(makeElement('span','review-status',review.status));
+    card.appendChild(makeElement('p','',review.comment));
+    const actions=makeElement('div','admin-actions');
+    [['موافقة','approved'],['رفض','rejected']].forEach(([label,status])=>{
+      const btn=makeElement('button','admin-save',label);btn.type='button';
+      btn.addEventListener('click',async()=>{
+        const {error:updateError}=await supabaseClient.from('reviews')
+          .update({status,moderated_at:new Date().toISOString()}).eq('id',review.id);
+        if(updateError) alert('تعذر تحديث التقييم.'); else await loadAdminReviews();
+      });
+      actions.appendChild(btn);
+    });
+    const del=makeElement('button','admin-delete','حذف');del.type='button';
+    del.addEventListener('click',async()=>{
+      if(!confirm('متأكد إنك عايز تحذف التقييم؟')) return;
+      const {error:deleteError}=await supabaseClient.from('reviews').delete().eq('id',review.id);
+      if(deleteError) alert('تعذر حذف التقييم.'); else await loadAdminReviews();
+    });
+    actions.appendChild(del);card.appendChild(actions);host.appendChild(card);
+  });
+}
+
+function openAdminPanel() {
+  const panel=document.getElementById('adminPanel');
+  panel.hidden=false;
+  panel.scrollIntoView({behavior:'smooth'});
+}
+document.getElementById('adminLoginForm').addEventListener('submit',handleAdminLogin);
+document.getElementById('adminSignup').addEventListener('click',handleAdminSignup);
+document.getElementById('adminLogout').addEventListener('click',async()=>{
+  await supabaseClient.auth.signOut();
+  document.getElementById('adminDashboard').hidden=true;
+  document.getElementById('adminLoginForm').hidden=false;
+  showAdminMessage('تم تسجيل الخروج.');
+});
+document.getElementById('openAdmin').addEventListener('click',openAdminPanel);
+window.addEventListener('hashchange',()=>{if(location.hash==='#admin')openAdminPanel();});
+if(location.hash==='#admin') openAdminPanel();
+loadProducts();
+loadApprovedReviews();
+
 </script>
 
 
