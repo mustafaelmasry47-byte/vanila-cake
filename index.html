@@ -423,6 +423,10 @@
       اطلب الآن
     </a>
 
+    <a href="admin.html" onclick="closeMenu()">
+      إدارة الموقع
+    </a>
+
   </nav>
 
 </header>
@@ -689,36 +693,12 @@
   <p>
     © 2026 Vanilla Cake — All Rights Reserved
   </p>
-  <a class="admin-link" href="#admin" id="openAdmin">إدارة الموقع</a>
 
 </footer>
 
 
 
-<section id="adminPanel" class="section admin-panel" hidden>
-  <div class="section-title">
-    <span>PRIVATE AREA</span>
-    <h2>لوحة إدارة Vanilla Cake</h2>
-    <p>الدخول للحساب المصرّح له فقط.</p>
-  </div>
-  <form id="adminLoginForm" class="admin-login">
-    <label for="adminEmail">البريد الإلكتروني</label>
-    <input id="adminEmail" type="email" autocomplete="username" required>
-    <label for="adminPassword">كلمة المرور</label>
-    <input id="adminPassword" type="password" autocomplete="current-password" required>
-    <div class="admin-actions">
-      <button class="btn primary" type="submit">تسجيل الدخول</button>
-      <button class="btn ghost" id="adminSignup" type="button">إنشاء حساب</button>
-    </div>
-    <p id="adminMessage" class="small" role="status"></p>
-  </form>
-  <div id="adminDashboard" hidden>
-    <div class="admin-topline"><h3>إدارة المنتجات والأسعار</h3><button class="btn ghost" id="adminLogout" type="button">تسجيل الخروج</button></div>
-    <div id="adminProducts"></div>
-    <h3 class="admin-subtitle">التقييمات</h3>
-    <div id="adminReviews"></div>
-  </div>
-</section>
+
 
 <!-- =========================
      CART
@@ -1590,150 +1570,6 @@ document.getElementById('reviewForm').addEventListener('submit',async event => {
   message.textContent = 'تم استلام تقييمك، وهيظهر بعد المراجعة. شكرًا ليك ❤️';
 });
 
-function showAdminMessage(message) {
-  document.getElementById('adminMessage').textContent = message;
-}
-
-async function verifyAdmin() {
-  let {data,error} = await supabaseClient.rpc('is_admin');
-  if (error) throw error;
-  if (data === true) return true;
-  const claim = await supabaseClient.rpc('claim_admin');
-  if (claim.error) throw claim.error;
-  const check = await supabaseClient.rpc('is_admin');
-  if (check.error) throw check.error;
-  return check.data === true;
-}
-
-async function handleAdminLogin(event) {
-  event.preventDefault();
-  showAdminMessage('جارٍ تسجيل الدخول...');
-  const email = document.getElementById('adminEmail').value.trim();
-  const password = document.getElementById('adminPassword').value;
-  const {error} = await supabaseClient.auth.signInWithPassword({email,password});
-  if (error) { showAdminMessage('بيانات الدخول غير صحيحة أو الحساب غير مؤكد.'); return; }
-  try {
-    if (!await verifyAdmin()) {
-      await supabaseClient.auth.signOut();
-      showAdminMessage('الحساب اتسجل، لكنه مش مفعّل كمدير للموقع حتى الآن.');
-      return;
-    }
-    document.getElementById('adminLoginForm').hidden = true;
-    document.getElementById('adminDashboard').hidden = false;
-    showAdminMessage('');
-    await Promise.all([loadAdminProducts(),loadAdminReviews()]);
-  } catch (error) {
-    console.error(error);
-    showAdminMessage('تعذر التحقق من صلاحية المدير.');
-  }
-}
-
-async function handleAdminSignup() {
-  const email = document.getElementById('adminEmail').value.trim();
-  const password = document.getElementById('adminPassword').value;
-  if (!email || password.length < 8) {
-    showAdminMessage('اكتب البريد الإلكتروني وكلمة مرور 8 أحرف على الأقل.');
-    return;
-  }
-  const {error} = await supabaseClient.auth.signUp({email,password});
-  if (error) { showAdminMessage('تعذر إنشاء الحساب: '+error.message); return; }
-  showAdminMessage('تم إنشاء الحساب. راجع بريدك لتأكيده، وبعد تفعيل بريد المدير المصرّح له تقدر تسجل الدخول.');
-}
-
-async function loadAdminProducts() {
-  const host = document.getElementById('adminProducts');
-  const {data,error} = await supabaseClient.from('products')
-    .select('id,name,category,product_variants(id,name,price,sort_order)')
-    .order('sort_order');
-  if (error) { host.textContent='تعذر تحميل المنتجات.'; return; }
-  host.replaceChildren();
-  data.forEach(product => {
-    const box = makeElement('div','admin-product');
-    box.appendChild(makeElement('h4','',product.name));
-    (product.product_variants || []).sort((a,b)=>a.sort_order-b.sort_order).forEach(variant => {
-      const row = makeElement('div','admin-variant-row');
-      const name = document.createElement('input');
-      name.value = variant.name; name.setAttribute('aria-label','اسم الطعم أو الحجم');
-      const price = document.createElement('input');
-      price.type='number'; price.min='0'; price.step='0.01'; price.value=variant.price;
-      price.setAttribute('aria-label','السعر بالجنيه');
-      const save = makeElement('button','admin-save','حفظ');
-      save.type='button';
-      save.addEventListener('click',async()=>{
-        const {error:saveError}=await supabaseClient.from('product_variants')
-          .update({name:name.value.trim(),price:Number(price.value),updated_at:new Date().toISOString()})
-          .eq('id',variant.id);
-        if (saveError) alert('تعذر حفظ التعديل. راجع البيانات وحاول تاني.');
-        else { save.textContent='تم'; setTimeout(()=>save.textContent='حفظ',1300); }
-      });
-      row.append(name,price,save); box.appendChild(row);
-    });
-    const addRow=makeElement('form','admin-add-variant');
-    const newName=document.createElement('input'); newName.placeholder='طعم / حجم جديد'; newName.required=true;
-    const newPrice=document.createElement('input'); newPrice.type='number'; newPrice.min='0'; newPrice.step='0.01'; newPrice.placeholder='السعر'; newPrice.required=true;
-    const add=makeElement('button','admin-save','إضافة سعر'); add.type='submit';
-    addRow.append(newName,newPrice,add);
-    addRow.addEventListener('submit',async e=>{
-      e.preventDefault();
-      const {error:addError}=await supabaseClient.from('product_variants').insert({
-        product_id:product.id,name:newName.value.trim(),price:Number(newPrice.value),
-        sort_order:(product.product_variants || []).length
-      });
-      if(addError) alert('تعذر إضافة السعر.'); else await loadAdminProducts();
-    });
-    box.appendChild(addRow); host.appendChild(box);
-  });
-}
-
-async function loadAdminReviews() {
-  const host=document.getElementById('adminReviews');
-  const {data,error}=await supabaseClient.from('reviews')
-    .select('id,customer_name,rating,comment,status,created_at')
-    .order('created_at',{ascending:false}).limit(100);
-  if(error){host.textContent='تعذر تحميل التقييمات.';return;}
-  host.replaceChildren();
-  if(!data.length){host.textContent='مفيش تقييمات لحد دلوقتي.';return;}
-  data.forEach(review=>{
-    const card=makeElement('article','admin-review');
-    card.appendChild(makeElement('strong','',review.customer_name+' — '+review.rating+'/5'));
-    card.appendChild(makeElement('span','review-status',review.status));
-    card.appendChild(makeElement('p','',review.comment));
-    const actions=makeElement('div','admin-actions');
-    [['موافقة','approved'],['رفض','rejected']].forEach(([label,status])=>{
-      const btn=makeElement('button','admin-save',label);btn.type='button';
-      btn.addEventListener('click',async()=>{
-        const {error:updateError}=await supabaseClient.from('reviews')
-          .update({status,moderated_at:new Date().toISOString()}).eq('id',review.id);
-        if(updateError) alert('تعذر تحديث التقييم.'); else await loadAdminReviews();
-      });
-      actions.appendChild(btn);
-    });
-    const del=makeElement('button','admin-delete','حذف');del.type='button';
-    del.addEventListener('click',async()=>{
-      if(!confirm('متأكد إنك عايز تحذف التقييم؟')) return;
-      const {error:deleteError}=await supabaseClient.from('reviews').delete().eq('id',review.id);
-      if(deleteError) alert('تعذر حذف التقييم.'); else await loadAdminReviews();
-    });
-    actions.appendChild(del);card.appendChild(actions);host.appendChild(card);
-  });
-}
-
-function openAdminPanel() {
-  const panel=document.getElementById('adminPanel');
-  panel.hidden=false;
-  panel.scrollIntoView({behavior:'smooth'});
-}
-document.getElementById('adminLoginForm').addEventListener('submit',handleAdminLogin);
-document.getElementById('adminSignup').addEventListener('click',handleAdminSignup);
-document.getElementById('adminLogout').addEventListener('click',async()=>{
-  await supabaseClient.auth.signOut();
-  document.getElementById('adminDashboard').hidden=true;
-  document.getElementById('adminLoginForm').hidden=false;
-  showAdminMessage('تم تسجيل الخروج.');
-});
-document.getElementById('openAdmin').addEventListener('click',openAdminPanel);
-window.addEventListener('hashchange',()=>{if(location.hash==='#admin')openAdminPanel();});
-if(location.hash==='#admin') openAdminPanel();
 loadProducts();
 loadApprovedReviews();
 
