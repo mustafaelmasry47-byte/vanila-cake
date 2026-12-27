@@ -1162,3 +1162,54 @@ footer{background:var(--vc-cream-light);border-color:var(--vc-line);color:var(--
 @media(prefers-reduced-motion:reduce){
   *{scroll-behavior:auto}
 }
+
+/* ABOUT — compact warm brand story */
+.about{
+  background:var(--vc-cream-light)!important;
+  color:var(--vc-coffee)!important;
+  border:1px solid var(--vc-line);
+  border-top:3px solid var(--vc-caramel)!important;
+  border-radius:24px;
+  max-width:1120px;
+  margin:54px auto 48px;
+  padding:42px clamp(22px,5vw,64px)!important;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);
+  gap:34px;
+  align-items:center;
+  box-shadow:0 12px 35px rgba(75,40,24,.055);
+}
+.about .eyebrow{color:var(--vc-caramel)!important}
+.about h2{
+  color:var(--vc-coffee)!important;
+  font-family:inherit;
+  font-size:clamp(27px,3vw,39px);
+  line-height:1.35;
+  margin:9px 0 12px;
+}
+.about p{color:var(--vc-muted)!important;line-height:1.9;margin:0}
+.features{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+}
+.features>div{
+  background:#fbf4e9!important;
+  border:1px solid var(--vc-line)!important;
+  border-radius:15px;
+  padding:17px 15px;
+  transition:transform .2s ease,border-color .2s ease;
+}
+.features>div:hover{
+  transform:translateY(-4px);
+  background:#fbf4e9!important;
+  border-color:var(--vc-caramel)!important;
+}
+.features span{color:var(--vc-caramel)!important;font-size:13px}
+.features h3{display:block;margin:7px 0;color:var(--vc-coffee)}
+.features p{font-size:13px;line-height:1.7}
+@media(max-width:760px){
+  .about{margin:34px 16px;padding:28px 20px!important;grid-template-columns:1fr;gap:22px}
+  .features{grid-template-columns:1fr;gap:10px}
+  .features>div{padding:14px 16px}
+}
