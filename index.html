@@ -1590,7 +1590,7 @@ document.addEventListener("DOMContentLoaded", () => {
   'ليه فتحي ورامبو دايمًا مبسوطين؟ عشان شغالين في أحلى مكان!'
  ];
  let joke=0, x= Math.max(20,innerWidth*.12), direction=1, last=0, pauseUntil=0, danceTimer=0;
- let drag=null, speechTimer=0;
+ let drag=null, speechTimer=0, dogX=Math.max(4,x-112);
  const width=()=>stage.clientWidth;
  function say(msg){
   speech.textContent=msg; speech.classList.add('show');
@@ -1598,13 +1598,14 @@ document.addEventListener("DOMContentLoaded", () => {
  }
  function place(){
   fathi.style.left=x+'px';
-  rambo.style.left=Math.max(4,x-112)+'px';
+  rambo.style.left=dogX+'px';
  }
  function animate(t){
   if(!last) last=t;
   const dt=Math.min((t-last)/1000,.04); last=t;
   if(!drag && t>pauseUntil){
    x += direction*52*dt;
+   dogX += (Math.max(4,x-112)-dogX)*Math.min(1,dt*3.6);
    const max=Math.max(20,width()-170);
    if(x>max){x=max;direction=-1;fathi.classList.add('turn');rambo.classList.add('turn');}
    if(x<12){x=12;direction=1;fathi.classList.remove('turn');rambo.classList.remove('turn');}
@@ -1625,7 +1626,7 @@ document.addEventListener("DOMContentLoaded", () => {
    const rect=stage.getBoundingClientRect();
    const left=e.clientX-rect.left-drag.offset;
    if(who==='fathi'){x=Math.max(0,Math.min(width()-145,left));}
-   else {x=Math.max(112,Math.min(width()-32,left+112));}
+   else {dogX=Math.max(0,Math.min(width()-155,left));}
    place();
   });
   const end=()=>{if(drag&&drag.who===who){drag=null;el.classList.remove('dragging');pauseUntil=performance.now()+3500;}};
