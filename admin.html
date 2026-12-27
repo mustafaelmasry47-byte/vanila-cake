@@ -75,6 +75,7 @@
 <script>
 const SUPABASE_URL = "https://fizduaubunnfizttjzva.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_b6PFo_vjwJdCoP-lvYKuFA_c733D9jM";
+const AUTH_REDIRECT_URL = "https://mustafaelmasry47-byte.github.io/vanila-cake/";
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
 function toggleMenu(){document.getElementById('nav').classList.toggle('open');}
@@ -131,7 +132,10 @@ async function handleAdminSignup(){
     showAdminMessage('اكتب البريد الإلكتروني وكلمة مرور 8 أحرف على الأقل.');
     return;
   }
-  const {error}=await supabaseClient.auth.signUp({email,password});
+  const {error}=await supabaseClient.auth.signUp({
+    email,password,
+    options:{emailRedirectTo:AUTH_REDIRECT_URL}
+  });
   if(error){showAdminMessage('تعذر إنشاء الحساب: '+error.message);return;}
   showAdminMessage('تم إنشاء الحساب. راجع بريدك لتأكيده، وبعدها ارجع وسجّل الدخول.');
 }
@@ -143,7 +147,10 @@ async function handleResendConfirmation(){
     return;
   }
   showAdminMessage('جارٍ طلب إعادة إرسال رسالة التأكيد...');
-  const {error}=await supabaseClient.auth.resend({type:'signup',email});
+  const {error}=await supabaseClient.auth.resend({
+    type:'signup',email,
+    options:{emailRedirectTo:AUTH_REDIRECT_URL}
+  });
   if(error){
     showAdminMessage('تعذر إعادة الإرسال: '+error.message);
     return;
