@@ -1572,81 +1572,146 @@ loadProducts();
 loadApprovedReviews();
 
 
-/* Vanilla Cake assistant — lightweight local interactions */
+
+/* Fathi & Rambo interactive mascots */
 (() => {
-  const panel=document.getElementById('vcChat');
-  const open=document.getElementById('vcOpen');
-  const close=document.getElementById('vcClose');
-  const body=document.getElementById('vcChatBody');
-  if(!panel||!open||!close||!body) return;
-  const jokes=[
-    'مرة كيكة راحت للدكتور… قالها عندك نقص فيتامين «شوكولاتة» 😂',
-    'ليه الدونات مبتزعلش؟ عشان دايمًا واخدة الدنيا من الناحية الحلوة 🍩',
-    'واحد قال للتورتة: إنتِ جميلة! قالتله: ده من ذوقك… والكريمة كمان 😎',
-    'إيه أكتر حاجة بتصالح أي حد؟ قطعة كيك… ومش محتاجة نقاش 🍰'
-  ];
-  let jokeIndex=0;
-  function say(message){
-    const p=document.createElement('p');p.className='vc-bubble vc-bubble-bot';p.textContent=message;
-    body.appendChild(p);body.scrollTop=body.scrollHeight;
+ const stage=document.getElementById('vcWorld');
+ const fathi=document.getElementById('vcFathi');
+ const rambo=document.getElementById('vcRambo');
+ const speech=document.getElementById('vcSpeech');
+ const panel=document.getElementById('vcChat');
+ const close=document.getElementById('vcClose');
+ const chatBody=document.getElementById('vcChatBody');
+ if(!stage||!fathi||!rambo) return;
+ const jokes=[
+  'مرة فتحي سأل رامبو: بتحب الكيك؟ رامبو قاله: هو في سؤال يتسأل؟ 🐶',
+  'رامبو أكل آخر قطعة كيك… وقال لفتحي: دي كانت تجربة جودة! 😂',
+  'فتحي قال لرامبو: اجري ورا الحلم… رامبو جري ورا الدونات 🍩',
+  'ليه فتحي ورامبو دايمًا مبسوطين؟ عشان شغالين في أحلى مكان!'
+ ];
+ let joke=0, x= Math.max(20,innerWidth*.12), direction=1, last=0, pauseUntil=0, danceTimer=0;
+ let drag=null, speechTimer=0;
+ const width=()=>stage.clientWidth;
+ function say(msg){
+  speech.textContent=msg; speech.classList.add('show');
+  clearTimeout(speechTimer); speechTimer=setTimeout(()=>speech.classList.remove('show'),3800);
+ }
+ function place(){
+  fathi.style.left=x+'px';
+  rambo.style.left=Math.max(4,x-112)+'px';
+ }
+ function animate(t){
+  if(!last) last=t;
+  const dt=Math.min((t-last)/1000,.04); last=t;
+  if(!drag && t>pauseUntil){
+   x += direction*52*dt;
+   const max=Math.max(20,width()-170);
+   if(x>max){x=max;direction=-1;fathi.classList.add('turn');rambo.classList.add('turn');}
+   if(x<12){x=12;direction=1;fathi.classList.remove('turn');rambo.classList.remove('turn');}
+   place();
   }
-  open.addEventListener('click',()=>{panel.hidden=!panel.hidden;if(!panel.hidden){open.classList.add('is-chat-open');body.scrollTop=body.scrollHeight;}else open.classList.remove('is-chat-open');});
-  close.addEventListener('click',()=>{panel.hidden=true;open.classList.remove('is-chat-open');});
-  panel.querySelectorAll('[data-vc-action]').forEach(button=>button.addEventListener('click',()=>{
-    const action=button.dataset.vcAction;
-    if(action==='joke'){say(jokes[jokeIndex++%jokes.length]);open.classList.add('vc-laugh');setTimeout(()=>open.classList.remove('vc-laugh'),650);return;}
-    if(action==='menu'||action==='reviews'){location.hash=action;panel.hidden=true;open.classList.remove('is-chat-open');return;}
-    if(action==='order')say('اختار اللي نفسك فيه من المنيو وضيفه للسلة، وبعدها اضغط اطلب على واتساب. ولو محتار أنا موجود 😄');
-  }));
-  window.setTimeout(()=>{if(panel.hidden){open.classList.add('vc-wave');setTimeout(()=>open.classList.remove('vc-wave'),1100);}},4500);
+  requestAnimationFrame(animate);
+ }
+ function startDrag(el,who){
+  el.addEventListener('pointerdown',e=>{
+   if(e.button!==undefined&&e.button!==0)return;
+   e.preventDefault(); el.setPointerCapture(e.pointerId);
+   drag={who,offset:e.clientX-el.getBoundingClientRect().left};
+   pauseUntil=performance.now()+5000;
+   el.classList.add('dragging');
+  });
+  el.addEventListener('pointermove',e=>{
+   if(!drag||drag.who!==who)return;
+   const rect=stage.getBoundingClientRect();
+   const left=e.clientX-rect.left-drag.offset;
+   if(who==='fathi'){x=Math.max(0,Math.min(width()-145,left));}
+   else {x=Math.max(112,Math.min(width()-32,left+112));}
+   place();
+  });
+  const end=()=>{if(drag&&drag.who===who){drag=null;el.classList.remove('dragging');pauseUntil=performance.now()+3500;}};
+  el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
+ }
+ startDrag(fathi,'fathi');startDrag(rambo,'rambo');
+ fathi.addEventListener('click',()=>say('أهلاً! أنا فتحي، وده صاحبي رامبو. نساعدك تختار إيه النهارده؟ 😎'));
+ rambo.addEventListener('click',()=>say('هوو هوو! أنا رامبو… فين البسكوت؟ 🐾'));
+ const dance=()=>{fathi.classList.add('dance');rambo.classList.add('dance');setTimeout(()=>{fathi.classList.remove('dance');rambo.classList.remove('dance')},2200)};
+ setInterval(()=>{if(!drag&&Math.random()>.45){dance();say('استراحة رقص صغيرة قبل الطلبات! 💃🐾')}},18000);
+ const chatOpen=document.getElementById('vcOpen');
+ if(chatOpen)chatOpen.addEventListener('click',()=>{if(panel)panel.hidden=!panel.hidden});
+ if(close)close.addEventListener('click',()=>{if(panel)panel.hidden=true});
+ if(chatBody){
+  const jokeBtn=document.querySelector('[data-vc-action="joke"]');
+  if(jokeBtn)jokeBtn.addEventListener('click',()=>{const p=document.createElement('p');p.className='vc-bubble vc-bubble-bot';p.textContent=jokes[joke++%jokes.length];chatBody.appendChild(p);});
+ }
+ document.querySelectorAll('[data-vc-action="menu"],[data-vc-action="reviews"]').forEach(b=>b.addEventListener('click',()=>{location.hash=b.dataset.vcAction;}));
+ const orderBtn=document.querySelector('[data-vc-action="order"]');
+ if(orderBtn)orderBtn.addEventListener('click',()=>say('اختار اللي نفسك فيه من المنيو وضيفه للسلة، وأنا ورامبو هنستناك! 😄'));
+ place(); requestAnimationFrame(animate);
+ setTimeout(()=>say('أهلاً! أنا فتحي وده رامبو… جاهزين نختارلك أحلى حاجة؟ 🐶'),2500);
 })();
+
 
 </script>
 
 
 
-<!-- Vanilla Cake smart mascot -->
-<div class="vc-assistant" id="vcAssistant">
-  <div class="vc-chat" id="vcChat" hidden>
-    <div class="vc-chat-head">
-      <div><strong>فانيلا 🍰</strong><small>مساعدك في فانيلا كيك</small></div>
-      <button type="button" id="vcClose" aria-label="إغلاق المساعد">×</button>
-    </div>
-    <div class="vc-chat-body" id="vcChatBody">
-      <p class="vc-bubble">أهلاً بيك! أنا فانيلا 😄 أساعدك تختار حاجة حلوة؟</p>
-    </div>
-    <div class="vc-chat-actions">
-      <button type="button" data-vc-action="menu">🍰 شوف المنيو</button>
-      <button type="button" data-vc-action="order">🛒 أساعدك تطلب</button>
-      <button type="button" data-vc-action="reviews">⭐ شوف التقييمات</button>
-      <button type="button" data-vc-action="joke">😂 احكيلي نكتة</button>
-    </div>
+
+<!-- Fathi & Rambo interactive world -->
+<div class="vc-world" id="vcWorld" aria-label="فتحي ورامبو">
+ <div class="vc-speech" id="vcSpeech" role="status"></div>
+ <div class="vc-chat" id="vcChat" hidden>
+  <div class="vc-chat-head"><div><strong>فتحي ورامبو 🐾</strong><small>مساعدين فانيلا كيك</small></div><button type="button" id="vcClose" aria-label="إغلاق">×</button></div>
+  <div class="vc-chat-body" id="vcChatBody"><p class="vc-bubble">أهلاً بيك! إحنا فتحي ورامبو 😄</p></div>
+  <div class="vc-chat-actions">
+   <button type="button" data-vc-action="menu">🍰 شوف المنيو</button>
+   <button type="button" data-vc-action="order">🛒 أساعدك تطلب</button>
+   <button type="button" data-vc-action="reviews">⭐ التقييمات</button>
+   <button type="button" data-vc-action="joke">😂 نكتة</button>
   </div>
-  <button class="vc-mascot-trigger" id="vcOpen" type="button" aria-label="افتح مساعد فانيلا">
-    <span class="vc-mascot-spark">✦</span>
-    <svg class="vc-mascot" viewBox="0 0 150 170" role="img" aria-label="شخصية فانيلا الكرتونية">
-      <ellipse cx="75" cy="161" rx="48" ry="7" fill="#494238" opacity=".13"/>
-      <path d="M27 165 Q29 116 53 107 L97 107 Q121 118 123 165Z" fill="#f4eee3" stroke="#494238" stroke-width="3"/>
-      <path d="M43 119 Q75 106 107 119 L115 165 H35Z" fill="#514333" stroke="#382e25" stroke-width="3"/>
-      <path d="M55 118 L75 139 L95 118" fill="none" stroke="#e5d8c3" stroke-width="4"/>
-      <path d="M57 141 H93 L98 160 H52Z" fill="#b9a98f" stroke="#e5d8c3" stroke-width="2"/>
-      <text x="75" y="153" text-anchor="middle" font-size="7" font-weight="bold" fill="#fff8ec">VANILLA</text>
-      <ellipse cx="75" cy="67" rx="43" ry="48" fill="#d99a70" stroke="#754b35" stroke-width="3"/>
-      <path d="M34 59 Q23 25 48 26 Q53 4 76 17 Q95 0 109 25 Q132 26 116 59 Q105 42 94 43 Q78 30 62 45 Q46 38 34 59Z" fill="#38271f" stroke="#241a15" stroke-width="3"/>
-      <path d="M39 54 Q44 35 58 40 Q66 26 80 38 Q94 25 106 43 Q117 39 120 57" fill="none" stroke="#51372a" stroke-width="8" stroke-linecap="round"/>
-      <ellipse cx="60" cy="69" rx="5" ry="7" fill="#35261f"/><ellipse cx="91" cy="69" rx="5" ry="7" fill="#35261f"/>
-      <circle cx="62" cy="67" r="1.6" fill="white"/><circle cx="93" cy="67" r="1.6" fill="white"/>
-      <path d="M64 88 Q76 101 90 87" fill="none" stroke="#713d32" stroke-width="3.5" stroke-linecap="round"/>
-      <circle cx="47" cy="82" r="6" fill="#e98e7d" opacity=".55"/><circle cx="103" cy="82" r="6" fill="#e98e7d" opacity=".55"/>
-      <path d="M51 22 Q75 2 101 23" fill="none" stroke="#e9dfce" stroke-width="5" stroke-linecap="round"/>
-      <path d="M58 19 Q75 5 92 19" fill="none" stroke="#fffaf1" stroke-width="3"/>
-      <path d="M113 109 Q135 96 139 78" fill="none" stroke="#d99a70" stroke-width="10" stroke-linecap="round"/>
-      <path d="M135 78 Q145 68 147 80" fill="none" stroke="#d99a70" stroke-width="8" stroke-linecap="round"/>
-    </svg>
-    <span class="vc-mascot-label">فانيلا</span>
-    <span class="vc-mascot-hint">دوس عليّا 👋</span>
-  </button>
+ </div>
+ <button class="vc-person vc-fathi" id="vcFathi" type="button" aria-label="فتحي، اسحبني لتحريكي">
+  <svg viewBox="0 0 150 220" class="vc-person-art">
+   <ellipse cx="75" cy="211" rx="40" ry="6" fill="#37332c" opacity=".14"/>
+   <g class="vc-leg vc-leg-back"><path d="M62 143 L53 181 L43 199" fill="none" stroke="#514333" stroke-width="17" stroke-linecap="round"/><path d="M28 201 Q42 190 57 201 L61 210 L27 210Z" fill="#494238" stroke="#29251f" stroke-width="2"/></g>
+   <g class="vc-leg vc-leg-front"><path d="M91 143 L99 181 L111 199" fill="none" stroke="#514333" stroke-width="17" stroke-linecap="round"/><path d="M98 201 Q114 191 128 201 L133 210 L99 210Z" fill="#494238" stroke="#29251f" stroke-width="2"/></g>
+   <path d="M45 91 Q75 81 105 91 L111 151 Q76 164 39 151Z" fill="#f4eee3" stroke="#494238" stroke-width="3"/>
+   <path d="M44 112 Q75 100 106 112 L112 157 Q76 169 38 157Z" fill="#514333" stroke="#30271f" stroke-width="3"/>
+   <path d="M57 111 L75 130 L94 111" fill="none" stroke="#e5d8c3" stroke-width="4"/>
+   <path d="M58 137 H93 L96 151 H54Z" fill="#b9a98f"/>
+   <text x="75" y="146" text-anchor="middle" font-size="7" font-weight="bold" fill="#fff8ec">VANILLA CAKE</text>
+   <g class="vc-arm vc-arm-left"><path d="M43 102 Q25 119 19 144" fill="none" stroke="#d99a70" stroke-width="13" stroke-linecap="round"/><path d="M19 143 Q8 148 12 158 Q23 165 29 151Z" fill="#d99a70"/></g>
+   <g class="vc-arm vc-arm-right"><path d="M105 103 Q125 115 131 138" fill="none" stroke="#d99a70" stroke-width="13" stroke-linecap="round"/><path d="M130 137 Q143 133 145 145 Q137 157 127 147Z" fill="#d99a70"/></g>
+   <ellipse cx="75" cy="58" rx="39" ry="43" fill="#d99a70" stroke="#754b35" stroke-width="3"/>
+   <path d="M38 51 Q28 19 52 20 Q62 0 79 14 Q101 1 112 27 Q132 31 112 58 Q102 38 90 40 Q77 26 62 43 Q49 34 38 51Z" fill="#38271f" stroke="#241a15" stroke-width="3"/>
+   <ellipse cx="61" cy="61" rx="5" ry="7" fill="#35261f"/><ellipse cx="89" cy="61" rx="5" ry="7" fill="#35261f"/>
+   <circle cx="62" cy="59" r="1.7" fill="white"/><circle cx="90" cy="59" r="1.7" fill="white"/>
+   <path d="M64 79 Q76 91 89 78" fill="none" stroke="#713d32" stroke-width="3.5" stroke-linecap="round"/>
+   <circle cx="48" cy="76" r="6" fill="#e98e7d" opacity=".55"/><circle cx="102" cy="76" r="6" fill="#e98e7d" opacity=".55"/>
+  </svg>
+  <span class="vc-name-tag">فتحي</span>
+ </button>
+ <button class="vc-person vc-rambo" id="vcRambo" type="button" aria-label="رامبو، اسحبني لتحريكي">
+  <svg viewBox="0 0 170 150" class="vc-dog-art">
+   <ellipse cx="85" cy="143" rx="54" ry="5" fill="#37332c" opacity=".14"/>
+   <g class="vc-dog-leg vc-dog-leg-a"><path d="M47 96 L42 127 L37 137" fill="none" stroke="#b9784e" stroke-width="15" stroke-linecap="round"/><path d="M28 137 Q39 131 48 137 L49 143 H27Z" fill="#f1e7d7"/></g>
+   <g class="vc-dog-leg vc-dog-leg-b"><path d="M111 96 L116 127 L124 137" fill="none" stroke="#b9784e" stroke-width="15" stroke-linecap="round"/><path d="M114 137 Q126 131 135 137 L137 143 H113Z" fill="#f1e7d7"/></g>
+   <path d="M39 65 Q82 45 123 73 Q137 92 119 119 Q76 136 42 112 Q27 91 39 65Z" fill="#c98b5d" stroke="#754b35" stroke-width="3"/>
+   <path d="M50 90 Q73 109 113 94 L116 119 Q78 136 44 111Z" fill="#f4eadb"/>
+   <path d="M117 76 Q148 50 151 25 Q162 46 147 78" fill="none" stroke="#c98b5d" stroke-width="13" stroke-linecap="round"/>
+   <ellipse cx="79" cy="57" rx="40" ry="38" fill="#d69a6c" stroke="#754b35" stroke-width="3"/>
+   <path d="M47 44 Q20 14 31 66 Q40 83 55 69Z" fill="#815034" stroke="#754b35" stroke-width="3"/>
+   <path d="M109 44 Q135 14 130 67 Q121 83 105 68Z" fill="#815034" stroke="#754b35" stroke-width="3"/>
+   <path d="M59 60 Q78 76 100 59 Q106 78 87 89 Q67 89 59 60Z" fill="#f7ecdd"/>
+   <ellipse cx="68" cy="51" rx="5" ry="6" fill="#35261f"/><ellipse cx="94" cy="51" rx="5" ry="6" fill="#35261f"/>
+   <ellipse cx="82" cy="68" rx="8" ry="6" fill="#35261f"/>
+   <path d="M76 77 Q83 87 92 77" fill="none" stroke="#754b35" stroke-width="3" stroke-linecap="round"/>
+   <path d="M51 91 Q84 103 115 91 L108 116 Q82 127 58 114Z" fill="#494238" stroke="#30271f" stroke-width="2"/>
+   <text x="83" y="108" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff8ec">RAMBO</text>
+   <path d="M46 95 Q24 82 17 100" fill="none" stroke="#d69a6c" stroke-width="12" stroke-linecap="round"/>
+  </svg>
+  <span class="vc-name-tag">رامبو</span>
+ </button>
 </div>
-\n</body>
+</body>
 
 </html>
