@@ -802,7 +802,46 @@
      JAVASCRIPT
 ========================== -->
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
+/* Vanilla Cake assistant — lightweight local interactions */
+(() => {
+  const panel=document.getElementById('vcChat');
+  const open=document.getElementById('vcOpen');
+  const close=document.getElementById('vcClose');
+  const body=document.getElementById('vcChatBody');
+  if(!panel||!open||!close||!body) return;
+  const jokes=[
+    'مرة كيكة راحت للدكتور… قالها عندك نقص فيتامين «شوكولاتة» 😂',
+    'ليه الدونات مبتزعلش؟ عشان دايمًا واخدة الدنيا من الناحية الحلوة 🍩',
+    'واحد قال للتورتة: إنتِ جميلة! قالتله: ده من ذوقك… والكريمة كمان 😎',
+    'إيه أكتر حاجة بتصالح أي حد؟ قطعة كيك… ومش محتاجة نقاش 🍰'
+  ];
+  let jokeIndex=0;
+  function say(message){
+    const p=document.createElement('p');
+    p.className='vc-bubble vc-bubble-bot';
+    p.textContent=message;
+    body.appendChild(p);
+    body.scrollTop=body.scrollHeight;
+  }
+  open.addEventListener('click',()=>{
+    panel.hidden=!panel.hidden;
+    if(!panel.hidden){open.classList.add('is-chat-open');body.scrollTop=body.scrollHeight;}
+    else open.classList.remove('is-chat-open');
+  });
+  close.addEventListener('click',()=>{panel.hidden=true;open.classList.remove('is-chat-open');});
+  panel.querySelectorAll('[data-vc-action]').forEach(button=>{
+    button.addEventListener('click',()=>{
+      const action=button.dataset.vcAction;
+      if(action==='joke'){say(jokes[jokeIndex++%jokes.length]);open.classList.add('vc-laugh');setTimeout(()=>open.classList.remove('vc-laugh'),650);return;}
+      if(action==='menu'){location.hash='menu';panel.hidden=true;open.classList.remove('is-chat-open');return;}
+      if(action==='reviews'){location.hash='reviews';panel.hidden=true;open.classList.remove('is-chat-open');return;}
+      if(action==='order'){say('اختار اللي نفسك فيه من المنيو وضيفه للسلة، وبعدها اضغط اطلب على واتساب. ولو محتار أنا موجود 😄');return;}
+    });
+  });
+  window.setTimeout(()=>{if(!panel.hidden)return;open.classList.add('vc-wave');setTimeout(()=>open.classList.remove('vc-wave'),1100);},4500);
+})();
+\n</script>
 <script>
 
 const SUPABASE_URL = "https://fizduaubunnfizttjzva.supabase.co";
@@ -1574,6 +1613,49 @@ loadApprovedReviews();
 </script>
 
 
-</body>
+
+<!-- Vanilla Cake smart mascot -->
+<div class="vc-assistant" id="vcAssistant">
+  <div class="vc-chat" id="vcChat" hidden>
+    <div class="vc-chat-head">
+      <div><strong>فانيلا 🍰</strong><small>مساعدك في فانيلا كيك</small></div>
+      <button type="button" id="vcClose" aria-label="إغلاق المساعد">×</button>
+    </div>
+    <div class="vc-chat-body" id="vcChatBody">
+      <p class="vc-bubble">أهلاً بيك! أنا فانيلا 😄 أساعدك تختار حاجة حلوة؟</p>
+    </div>
+    <div class="vc-chat-actions">
+      <button type="button" data-vc-action="menu">🍰 شوف المنيو</button>
+      <button type="button" data-vc-action="order">🛒 أساعدك تطلب</button>
+      <button type="button" data-vc-action="reviews">⭐ شوف التقييمات</button>
+      <button type="button" data-vc-action="joke">😂 احكيلي نكتة</button>
+    </div>
+  </div>
+  <button class="vc-mascot-trigger" id="vcOpen" type="button" aria-label="افتح مساعد فانيلا">
+    <span class="vc-mascot-spark">✦</span>
+    <svg class="vc-mascot" viewBox="0 0 150 170" role="img" aria-label="شخصية فانيلا الكرتونية">
+      <ellipse cx="75" cy="161" rx="48" ry="7" fill="#494238" opacity=".13"/>
+      <path d="M27 165 Q29 116 53 107 L97 107 Q121 118 123 165Z" fill="#f4eee3" stroke="#494238" stroke-width="3"/>
+      <path d="M43 119 Q75 106 107 119 L115 165 H35Z" fill="#514333" stroke="#382e25" stroke-width="3"/>
+      <path d="M55 118 L75 139 L95 118" fill="none" stroke="#e5d8c3" stroke-width="4"/>
+      <path d="M57 141 H93 L98 160 H52Z" fill="#b9a98f" stroke="#e5d8c3" stroke-width="2"/>
+      <text x="75" y="153" text-anchor="middle" font-size="7" font-weight="bold" fill="#fff8ec">VANILLA</text>
+      <ellipse cx="75" cy="67" rx="43" ry="48" fill="#d99a70" stroke="#754b35" stroke-width="3"/>
+      <path d="M34 59 Q23 25 48 26 Q53 4 76 17 Q95 0 109 25 Q132 26 116 59 Q105 42 94 43 Q78 30 62 45 Q46 38 34 59Z" fill="#38271f" stroke="#241a15" stroke-width="3"/>
+      <path d="M39 54 Q44 35 58 40 Q66 26 80 38 Q94 25 106 43 Q117 39 120 57" fill="none" stroke="#51372a" stroke-width="8" stroke-linecap="round"/>
+      <ellipse cx="60" cy="69" rx="5" ry="7" fill="#35261f"/><ellipse cx="91" cy="69" rx="5" ry="7" fill="#35261f"/>
+      <circle cx="62" cy="67" r="1.6" fill="white"/><circle cx="93" cy="67" r="1.6" fill="white"/>
+      <path d="M64 88 Q76 101 90 87" fill="none" stroke="#713d32" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="47" cy="82" r="6" fill="#e98e7d" opacity=".55"/><circle cx="103" cy="82" r="6" fill="#e98e7d" opacity=".55"/>
+      <path d="M51 22 Q75 2 101 23" fill="none" stroke="#e9dfce" stroke-width="5" stroke-linecap="round"/>
+      <path d="M58 19 Q75 5 92 19" fill="none" stroke="#fffaf1" stroke-width="3"/>
+      <path d="M113 109 Q135 96 139 78" fill="none" stroke="#d99a70" stroke-width="10" stroke-linecap="round"/>
+      <path d="M135 78 Q145 68 147 80" fill="none" stroke="#d99a70" stroke-width="8" stroke-linecap="round"/>
+    </svg>
+    <span class="vc-mascot-label">فانيلا</span>
+    <span class="vc-mascot-hint">دوس عليّا 👋</span>
+  </button>
+</div>
+\n</body>
 
 </html>
