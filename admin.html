@@ -15,7 +15,21 @@
     .admin-page .admin-login[hidden]{display:none!important}
     .admin-back{display:inline-block;margin-top:22px;color:#777;text-decoration:underline;font-size:14px}
     .admin-intro{max-width:620px;margin:0 auto 24px;text-align:center;color:#777}
-    .admin-notice{min-height:24px}
+    .admin-notice{min-height:24px}\n 
+    .admin-view-title{margin:18px 0 6px}
+    .admin-view-hint{color:#777;margin:0 0 18px}
+    .admin-category-grid,.admin-product-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:18px 0 28px}
+    .admin-category-card,.admin-product-card{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:22px;border:1px solid #e8e5e0;border-radius:16px;background:#fff;color:#171717;text-align:right;font:inherit;cursor:pointer;transition:.2s}
+    .admin-category-card:hover,.admin-product-card:hover{border-color:#b77955;transform:translateY(-2px)}
+    .admin-category-card strong,.admin-product-card strong{font-size:17px}
+    .admin-category-card span,.admin-product-card span,.admin-inactive{font-size:13px;color:#888}
+    .admin-back-button{border:0;background:#f1eee9;border-radius:9px;padding:9px 14px;font:inherit;cursor:pointer}
+    .admin-variant-edit-row{grid-template-columns:minmax(0,1fr) 110px 75px 65px;padding:10px 0;border-bottom:1px solid #eee}
+    .admin-delete-product{margin-top:24px}
+    .admin-add-variant-form{margin:18px 0;padding:14px;background:#faf8f5;border-radius:12px}
+    .admin-edit-heading{margin-bottom:14px}
+    @media(max-width:650px){.admin-variant-edit-row{grid-template-columns:minmax(0,1fr) 90px 65px 58px;gap:6px}.admin-variant-edit-row input{padding:9px 7px;font-size:13px}.admin-variant-edit-row button{padding:9px 6px;font-size:12px}}
+
   </style>
 </head>
 <body>
@@ -59,7 +73,7 @@
       <h3>إدارة المنتجات والأسعار</h3>
       <button class="btn ghost" id="adminLogout" type="button">تسجيل الخروج</button>
     </div>
-    <div id="adminProducts"></div>
+    <section class="admin-editor-section"><div id="adminProducts"></div></section>
     <h3 class="admin-subtitle">التقييمات</h3>
     <div id="adminReviews"></div>
   </div>
@@ -161,47 +175,110 @@ async function handleResendConfirmation(){
 async function loadAdminProducts(){
   const host=document.getElementById('adminProducts');
   const {data,error}=await supabaseClient.from('products')
-    .select('id,name,category,product_variants(id,name,price,sort_order)')
+    .select('id,name,category,is_active,sort_order,product_variants(id,name,price,sort_order,is_active)')
     .order('sort_order');
   if(error){host.textContent='تعذر تحميل المنتجات.';return;}
-  host.replaceChildren();
-  data.forEach(product=>{
-    const box=makeElement('div','admin-product');
-    box.appendChild(makeElement('h4','',product.name));
-    (product.product_variants||[]).sort((a,b)=>a.sort_order-b.sort_order).forEach(variant=>{
-      const row=makeElement('div','admin-variant-row');
-      const name=document.createElement('input');
-      name.value=variant.name;
-      name.setAttribute('aria-label','اسم الطعم أو الحجم');
-      const price=document.createElement('input');
-      price.type='number';price.min='0';price.step='0.01';price.value=variant.price;
-      price.setAttribute('aria-label','السعر بالجنيه');
-      const save=makeElement('button','admin-save','حفظ');
-      save.type='button';
-      save.addEventListener('click',async()=>{
-        const {error:saveError}=await supabaseClient.from('product_variants')
-          .update({name:name.value.trim(),price:Number(price.value),updated_at:new Date().toISOString()})
-          .eq('id',variant.id);
-        if(saveError) alert('تعذر حفظ التعديل. راجع البيانات وحاول تاني.');
-        else{save.textContent='تم';setTimeout(()=>save.textContent='حفظ',1300);}
-      });
-      row.append(name,price,save);box.appendChild(row);
+  const categoryLabels={
+    cakes:'الكيك',casseroles:'الطواجن',cups:'الكبات',donuts:'الدوناتس',
+    cinnabon:'السينابون',desserts:'الكب كيك والكوكيز',nawaem:'النواعم',special:'المميز'
+  };
+  let selectedCategory=null;
+  const button=(label,cls,handler)=>{
+    const b=makeElement('button',cls,label);b.type='button';b.addEventListener('click',handler);return b;
+  };
+  function showCategories(){
+    host.replaceChildren();
+    const heading=makeElement('h3','admin-view-title','تعديل المنتجات');
+    const hint=makeElement('p','admin-view-hint','اختار القسم اللي عايز تعدل منتجاته.');
+    const grid=makeElement('div','admin-category-grid');
+    const categories=[...new Set(data.map(p=>p.category))];
+    categories.forEach(category=>{
+      const items=data.filter(p=>p.category===category);
+      const card=button('', 'admin-category-card',()=>{selectedCategory=category;showProducts();});
+      card.append(makeElement('strong','',categoryLabels[category]||category),
+        makeElement('span','',items.length+' أصناف'));
+      grid.appendChild(card);
     });
-    const addRow=makeElement('form','admin-add-variant');
+    host.append(heading,hint,grid);
+  }
+  function showProducts(){
+    host.replaceChildren();
+    host.appendChild(button('← رجوع للأقسام','admin-back-button',showCategories));
+    host.appendChild(makeElement('h3','admin-view-title',categoryLabels[selectedCategory]||selectedCategory));
+    host.appendChild(makeElement('p','admin-view-hint','اختار الصنف اللي عايز تعدله.'));
+    const grid=makeElement('div','admin-product-grid');
+    data.filter(p=>p.category===selectedCategory).forEach(product=>{
+      const card=button('', 'admin-product-card',()=>showProduct(product));
+      card.append(makeElement('strong','',product.name),
+        makeElement('span','',((product.product_variants||[]).filter(v=>v.is_active!==false).length)+' اختيارات'));
+      if(product.is_active===false) card.appendChild(makeElement('small','admin-inactive','مخفي من المنيو'));
+      grid.appendChild(card);
+    });
+    host.appendChild(grid);
+  }
+  function showProduct(product){
+    host.replaceChildren();
+    host.appendChild(button('← رجوع للقسم','admin-back-button',showProducts));
+    const heading=makeElement('div','admin-edit-heading');
+    heading.append(makeElement('h3','admin-view-title',product.name),
+      makeElement('p','admin-view-hint','عدّل الاسم أو السعر، أو احذف اختيارًا بعينه.'));
+    host.appendChild(heading);
+    (product.product_variants||[]).sort((a,b)=>a.sort_order-b.sort_order).forEach(variant=>{
+      const row=makeElement('div','admin-variant-row admin-variant-edit-row');
+      const name=document.createElement('input');name.value=variant.name;name.setAttribute('aria-label','اسم الطعم أو الحجم');
+      const price=document.createElement('input');price.type='number';price.min='0';price.step='0.01';price.value=variant.price;price.setAttribute('aria-label','السعر بالجنيه');
+      const save=button('حفظ','admin-save',async()=>{
+        if(!name.value.trim()||price.value===''||Number(price.value)<0){alert('راجع الاسم والسعر.');return;}
+        save.disabled=true;
+        const {error:saveError}=await supabaseClient.from('product_variants')
+          .update({name:name.value.trim(),price:Number(price.value),updated_at:new Date().toISOString()}).eq('id',variant.id);
+        save.disabled=false;
+        if(saveError) alert('تعذر حفظ التعديل.'); else {save.textContent='تم الحفظ ✓';setTimeout(()=>save.textContent='حفظ',1300);}
+      });
+      const del=button('حذف','admin-delete',async()=>{
+        if(!confirm('متأكد إنك عايز تحذف «'+variant.name+'» من '+product.name+'؟'))return;
+        const {error:deleteError}=await supabaseClient.from('product_variants').delete().eq('id',variant.id);
+        if(deleteError){alert('تعذر حذف الاختيار.');return;}
+        await loadAdminProducts();
+        const refreshed=(await supabaseClient.from('products').select('id,name,category,is_active,sort_order,product_variants(id,name,price,sort_order,is_active)').eq('id',product.id)).data?.[0];
+        if(refreshed) {data[data.findIndex(p=>p.id===product.id)]=refreshed;showProduct(refreshed);}
+      });
+      row.append(name,price,save,del);host.appendChild(row);
+    });
+    const addForm=makeElement('form','admin-add-variant admin-add-variant-form');
     const newName=document.createElement('input');newName.placeholder='طعم / حجم جديد';newName.required=true;
     const newPrice=document.createElement('input');newPrice.type='number';newPrice.min='0';newPrice.step='0.01';newPrice.placeholder='السعر';newPrice.required=true;
-    const add=makeElement('button','admin-save','إضافة سعر');add.type='submit';
-    addRow.append(newName,newPrice,add);
-    addRow.addEventListener('submit',async e=>{
+    const add=makeElement('button','admin-save','إضافة اختيار');add.type='submit';
+    addForm.append(newName,newPrice,add);
+    addForm.addEventListener('submit',async e=>{
       e.preventDefault();
       const {error:addError}=await supabaseClient.from('product_variants').insert({
         product_id:product.id,name:newName.value.trim(),price:Number(newPrice.value),
         sort_order:(product.product_variants||[]).length
       });
-      if(addError) alert('تعذر إضافة السعر.'); else await loadAdminProducts();
+      if(addError){alert('تعذر إضافة الاختيار.');return;}
+      await loadAdminProducts();
+      const refreshed=(await supabaseClient.from('products').select('id,name,category,is_active,sort_order,product_variants(id,name,price,sort_order,is_active)').eq('id',product.id)).data?.[0];
+      if(refreshed){data[data.findIndex(p=>p.id===product.id)]=refreshed;showProduct(refreshed);}
     });
-    box.appendChild(addRow);host.appendChild(box);
-  });
+    host.appendChild(addForm);
+    const deleteProduct=button('حذف الصنف بالكامل','admin-delete admin-delete-product',async()=>{
+      const typed=prompt('لحذف «'+product.name+'» نهائيًا، اكتب كلمة حذف');
+      if(typed!=='حذف')return;
+      deleteProduct.disabled=true;
+      // Preserve submitted reviews while detaching their optional product link.
+      const {error:reviewError}=await supabaseClient.from('reviews').update({product_id:null}).eq('product_id',product.id);
+      if(reviewError){deleteProduct.disabled=false;alert('تعذر تجهيز التقييمات المرتبطة؛ لم يتم حذف الصنف.');return;}
+      const {error:variantError}=await supabaseClient.from('product_variants').delete().eq('product_id',product.id);
+      if(variantError){deleteProduct.disabled=false;alert('تعذر حذف اختيارات الصنف؛ لم يتم حذف الصنف.');return;}
+      const {error:productError}=await supabaseClient.from('products').delete().eq('id',product.id);
+      if(productError){deleteProduct.disabled=false;alert('تعذر حذف الصنف.');return;}
+      alert('تم حذف الصنف بالكامل.');
+      await loadAdminProducts();
+    });
+    host.appendChild(deleteProduct);
+  }
+  showCategories();
 }
 
 async function loadAdminReviews(){
