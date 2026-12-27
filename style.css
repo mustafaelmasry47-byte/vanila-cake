@@ -1213,3 +1213,72 @@ footer{background:var(--vc-cream-light);border-color:var(--vc-line);color:var(--
   .features{grid-template-columns:1fr;gap:10px}
   .features>div{padding:14px 16px}
 }
+
+
+/* CALM NEUTRAL PALETTE — replaces bright/pink accents */
+:root{
+  --vc-cream:#f2f0e9;
+  --vc-cream-light:#faf9f5;
+  --vc-paper:#e9e5da;
+  --vc-coffee:#494238;
+  --vc-coffee-deep:#37332c;
+  --vc-caramel:#887b65;
+  --vc-caramel-light:#b5aa96;
+  --vc-line:#ddd8cc;
+  --vc-muted:#777166;
+}
+html,body{background:#f2f0e9!important;color:#37332c}
+.header{background:rgba(250,249,245,.97)!important;border-color:#ddd8cc!important}
+.hero{
+  background:linear-gradient(135deg,#faf9f5 0%,#f1efe8 100%)!important;
+}
+.eyebrow,.section-title span{color:#887b65!important}
+h1,h2,h3,h4,.product h3,.section-title h2{color:#494238!important}
+.hero-copy p,.section-title p,.product p,.about p{color:#777166!important}
+.primary,.cat.active,.add-cart,.cake-whatsapp,.price-options button,
+.whatsapp,.checkout,.cart-button{
+  background:#494238!important;border-color:#494238!important;color:#faf9f5!important;
+}
+.primary:hover,.add-cart:hover,.cake-whatsapp:hover,.price-options button:hover,
+.whatsapp:hover{
+  background:#716653!important;border-color:#716653!important;color:#fff!important;
+}
+.ghost{border-color:#a69b87!important;color:#494238!important}
+.ghost:hover{background:#494238!important;color:#faf9f5!important}
+.cat{background:#faf9f5!important;border-color:#ddd8cc!important;color:#494238!important}
+.cat.active{background:#494238!important;color:#faf9f5!important}
+.product,.review-card,.review-form{
+  background:#faf9f5!important;border-color:#ddd8cc!important;
+  box-shadow:0 5px 18px rgba(55,51,44,.045)!important;
+}
+.product:hover{border-color:#b5aa96!important;box-shadow:0 10px 25px rgba(55,51,44,.08)!important}
+.product-image{background:#e9e5da!important;border-color:#e0dbd0!important}
+.flavor-select,.review-form input,.review-form select,.review-form textarea,
+.checkout-details input,.checkout-details textarea{
+  background:#fdfcf9!important;border-color:#ddd8cc!important;color:#494238!important;
+}
+.flavor-select:focus,.review-form input:focus,.review-form select:focus,
+.review-form textarea:focus{border-color:#a69b87!important;box-shadow:0 0 0 3px rgba(136,123,101,.10)!important;outline:none}
+.about{
+  background:#faf9f5!important;color:#494238!important;
+  border-color:#ddd8cc!important;border-top-color:#a69b87!important;
+}
+.about h2,.about h3{color:#494238!important}
+.about .eyebrow,.features span{color:#887b65!important}
+.features>div{background:#f3f1eb!important;border-color:#e1ddd3!important}
+.features>div:hover{background:#f3f1eb!important;border-color:#b5aa96!important}
+.order{background:#f2f0e9!important}
+.review-stars{color:#9a8768!important}
+footer{background:#faf9f5!important;border-color:#ddd8cc!important;color:#777166!important}
+.cart{background:#faf9f5!important;color:#494238!important}
+.cart h2{color:#494238!important}
+.cart-close{background:#e9e5da!important;color:#494238!important}
+.cart-total,.checkout-details{background:#eeece5!important;border-color:#ddd8cc!important;color:#494238!important}
+.cart-button span{background:#887b65!important}
+.admin-panel{background:#eeece5!important}
+.admin-save{background:#494238!important;color:#faf9f5!important}
+.admin-delete{background:#765b52!important}
+@media(max-width:800px){
+ nav{background:#faf9f5!important;border-color:#ddd8cc!important}
+ nav a{border-color:#ddd8cc!important}
+}
