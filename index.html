@@ -802,46 +802,7 @@
      JAVASCRIPT
 ========================== -->
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
-/* Vanilla Cake assistant — lightweight local interactions */
-(() => {
-  const panel=document.getElementById('vcChat');
-  const open=document.getElementById('vcOpen');
-  const close=document.getElementById('vcClose');
-  const body=document.getElementById('vcChatBody');
-  if(!panel||!open||!close||!body) return;
-  const jokes=[
-    'مرة كيكة راحت للدكتور… قالها عندك نقص فيتامين «شوكولاتة» 😂',
-    'ليه الدونات مبتزعلش؟ عشان دايمًا واخدة الدنيا من الناحية الحلوة 🍩',
-    'واحد قال للتورتة: إنتِ جميلة! قالتله: ده من ذوقك… والكريمة كمان 😎',
-    'إيه أكتر حاجة بتصالح أي حد؟ قطعة كيك… ومش محتاجة نقاش 🍰'
-  ];
-  let jokeIndex=0;
-  function say(message){
-    const p=document.createElement('p');
-    p.className='vc-bubble vc-bubble-bot';
-    p.textContent=message;
-    body.appendChild(p);
-    body.scrollTop=body.scrollHeight;
-  }
-  open.addEventListener('click',()=>{
-    panel.hidden=!panel.hidden;
-    if(!panel.hidden){open.classList.add('is-chat-open');body.scrollTop=body.scrollHeight;}
-    else open.classList.remove('is-chat-open');
-  });
-  close.addEventListener('click',()=>{panel.hidden=true;open.classList.remove('is-chat-open');});
-  panel.querySelectorAll('[data-vc-action]').forEach(button=>{
-    button.addEventListener('click',()=>{
-      const action=button.dataset.vcAction;
-      if(action==='joke'){say(jokes[jokeIndex++%jokes.length]);open.classList.add('vc-laugh');setTimeout(()=>open.classList.remove('vc-laugh'),650);return;}
-      if(action==='menu'){location.hash='menu';panel.hidden=true;open.classList.remove('is-chat-open');return;}
-      if(action==='reviews'){location.hash='reviews';panel.hidden=true;open.classList.remove('is-chat-open');return;}
-      if(action==='order'){say('اختار اللي نفسك فيه من المنيو وضيفه للسلة، وبعدها اضغط اطلب على واتساب. ولو محتار أنا موجود 😄');return;}
-    });
-  });
-  window.setTimeout(()=>{if(!panel.hidden)return;open.classList.add('vc-wave');setTimeout(()=>open.classList.remove('vc-wave'),1100);},4500);
-})();
-\n</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 
 const SUPABASE_URL = "https://fizduaubunnfizttjzva.supabase.co";
@@ -1609,6 +1570,36 @@ document.getElementById('reviewForm').addEventListener('submit',async event => {
 
 loadProducts();
 loadApprovedReviews();
+
+
+/* Vanilla Cake assistant — lightweight local interactions */
+(() => {
+  const panel=document.getElementById('vcChat');
+  const open=document.getElementById('vcOpen');
+  const close=document.getElementById('vcClose');
+  const body=document.getElementById('vcChatBody');
+  if(!panel||!open||!close||!body) return;
+  const jokes=[
+    'مرة كيكة راحت للدكتور… قالها عندك نقص فيتامين «شوكولاتة» 😂',
+    'ليه الدونات مبتزعلش؟ عشان دايمًا واخدة الدنيا من الناحية الحلوة 🍩',
+    'واحد قال للتورتة: إنتِ جميلة! قالتله: ده من ذوقك… والكريمة كمان 😎',
+    'إيه أكتر حاجة بتصالح أي حد؟ قطعة كيك… ومش محتاجة نقاش 🍰'
+  ];
+  let jokeIndex=0;
+  function say(message){
+    const p=document.createElement('p');p.className='vc-bubble vc-bubble-bot';p.textContent=message;
+    body.appendChild(p);body.scrollTop=body.scrollHeight;
+  }
+  open.addEventListener('click',()=>{panel.hidden=!panel.hidden;if(!panel.hidden){open.classList.add('is-chat-open');body.scrollTop=body.scrollHeight;}else open.classList.remove('is-chat-open');});
+  close.addEventListener('click',()=>{panel.hidden=true;open.classList.remove('is-chat-open');});
+  panel.querySelectorAll('[data-vc-action]').forEach(button=>button.addEventListener('click',()=>{
+    const action=button.dataset.vcAction;
+    if(action==='joke'){say(jokes[jokeIndex++%jokes.length]);open.classList.add('vc-laugh');setTimeout(()=>open.classList.remove('vc-laugh'),650);return;}
+    if(action==='menu'||action==='reviews'){location.hash=action;panel.hidden=true;open.classList.remove('is-chat-open');return;}
+    if(action==='order')say('اختار اللي نفسك فيه من المنيو وضيفه للسلة، وبعدها اضغط اطلب على واتساب. ولو محتار أنا موجود 😄');
+  }));
+  window.setTimeout(()=>{if(panel.hidden){open.classList.add('vc-wave');setTimeout(()=>open.classList.remove('vc-wave'),1100);}},4500);
+})();
 
 </script>
 
