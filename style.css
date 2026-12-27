@@ -1044,3 +1044,121 @@ body.cart-open{
   .admin-panel{padding:60px 5%}
   .admin-topline{align-items:flex-start;flex-direction:column}
 }
+
+
+/* =========================
+   VANILLA CAKE — WARM COFFEE IDENTITY
+   Visual-only layer: preserves all existing layout and functionality.
+========================== */
+:root{
+  --vc-cream:#f7efe2;
+  --vc-cream-light:#fffaf1;
+  --vc-paper:#f2e3cc;
+  --vc-coffee:#4b2818;
+  --vc-coffee-deep:#32190f;
+  --vc-caramel:#bd7844;
+  --vc-caramel-light:#e9b77e;
+  --vc-line:#dfc7a8;
+  --vc-muted:#806957;
+}
+html{background:var(--vc-cream);scroll-padding-top:88px}
+body{background:var(--vc-cream);color:var(--vc-coffee-deep)}
+.header{
+  background:rgba(255,250,241,.94);
+  border-bottom:1px solid var(--vc-line);
+  box-shadow:0 5px 24px rgba(75,40,24,.045);
+}
+.brand img,footer img{filter:sepia(.3) saturate(1.18) hue-rotate(345deg);mix-blend-mode:multiply}
+nav{color:var(--vc-coffee)}
+nav a:hover{color:var(--vc-caramel)}
+nav a:after{background:var(--vc-caramel)}
+.menu-btn{color:var(--vc-coffee)}
+.hero{
+  background:radial-gradient(ellipse at 12% 20%,rgba(233,183,126,.2),transparent 38%),
+             linear-gradient(135deg,var(--vc-cream-light),var(--vc-cream));
+}
+.eyebrow,.section-title span{color:var(--vc-caramel);letter-spacing:3px}
+h1,h2,h3,h4{color:var(--vc-coffee)}
+h1 strong{font-style:normal}
+.hero-copy p,.section-title p{color:var(--vc-muted)}
+.hero-card{
+  background:var(--vc-cream-light);
+  border:1px solid var(--vc-line);
+  box-shadow:0 24px 65px rgba(75,40,24,.12);
+}
+.hero-card:hover{box-shadow:0 30px 75px rgba(75,40,24,.17)}
+.hero-photo-note{background:rgba(59,30,17,.78)}
+.btn{border-radius:12px}
+.primary,.cat.active,.add-cart,.cake-whatsapp,.price-options button{
+  background:var(--vc-coffee);border-color:var(--vc-coffee);color:#fff8ee
+}
+.primary:hover,.add-cart:hover,.cake-whatsapp:hover,.price-options button:hover{
+  background:var(--vc-caramel);border-color:var(--vc-caramel);color:white
+}
+.ghost{border-color:var(--vc-caramel);color:var(--vc-coffee)}
+.ghost:hover{background:var(--vc-coffee);border-color:var(--vc-coffee)}
+.section{scroll-margin-top:90px}
+.section-title h2{color:var(--vc-coffee)}
+.categories{gap:11px}
+.cat{
+  background:var(--vc-cream-light);border-color:var(--vc-line);color:var(--vc-coffee);
+  padding:10px 21px;box-shadow:0 3px 10px rgba(75,40,24,.035)
+}
+.cat:hover{box-shadow:0 8px 20px rgba(75,40,24,.1)}
+.cat.active{background:var(--vc-coffee);color:#fff8ee}
+.products{gap:22px}
+.product{
+  background:var(--vc-cream-light);border:1px solid var(--vc-line);
+  border-radius:18px;box-shadow:0 5px 18px rgba(75,40,24,.045)
+}
+.product:hover{box-shadow:0 15px 32px rgba(75,40,24,.12);border-color:var(--vc-caramel-light)}
+.product-image{background:var(--vc-paper);border:1px solid rgba(189,120,68,.13)}
+.product h3{color:var(--vc-coffee)}
+.product p{color:var(--vc-muted)}
+.flavor-select{
+  background:#fffdf8;border-color:var(--vc-line);color:var(--vc-coffee)
+}
+.flavor-select:focus{border-color:var(--vc-caramel);box-shadow:0 0 0 3px rgba(189,120,68,.13)}
+.price-options button{border-radius:9px}
+.about{
+  background:var(--vc-coffee-deep);color:#fff6e9;
+  border-top:5px solid var(--vc-caramel)
+}
+.about h2{color:#fff3df}
+.about .eyebrow{color:var(--vc-caramel-light)}
+.about p{color:#e0cbb5}
+.features>div{border-color:rgba(255,239,218,.17);background:rgba(255,255,255,.025)}
+.features>div:hover{background:rgba(255,255,255,.07);border-color:var(--vc-caramel)}
+.features span{color:var(--vc-caramel-light)}
+.order{background:linear-gradient(180deg,var(--vc-cream),var(--vc-cream-light))}
+.whatsapp{background:var(--vc-coffee);border-radius:12px}
+.whatsapp:hover{background:var(--vc-caramel)}
+.review-form,.review-card{
+  background:var(--vc-cream-light);border-color:var(--vc-line);
+  box-shadow:0 7px 24px rgba(75,40,24,.045)
+}
+.review-form input,.review-form select,.review-form textarea{
+  border-color:var(--vc-line);background:#fffdf8;color:var(--vc-coffee)
+}
+.review-form input:focus,.review-form select:focus,.review-form textarea:focus{
+  outline:2px solid rgba(189,120,68,.28);border-color:var(--vc-caramel)
+}
+.review-stars{color:var(--vc-caramel)}
+footer{background:var(--vc-cream-light);border-color:var(--vc-line);color:var(--vc-muted)}
+.cart{background:var(--vc-cream-light);color:var(--vc-coffee)}
+.cart h2{color:var(--vc-coffee)}
+.cart-close{background:var(--vc-paper);color:var(--vc-coffee)}
+.cart-total,.checkout-details{background:#f5ead9;border-color:var(--vc-line);color:var(--vc-coffee)}
+.checkout-details label{color:var(--vc-coffee)}
+.checkout-details input,.checkout-details textarea{border-color:var(--vc-line);background:#fffdf8}
+.checkout{background:var(--vc-coffee);border-radius:12px}
+.cart-button{background:var(--vc-coffee);box-shadow:0 8px 22px rgba(75,40,24,.25)}
+.cart-button span{background:var(--vc-caramel)}
+:focus-visible{outline-color:var(--vc-caramel)}
+@media(max-width:800px){
+  nav{background:var(--vc-cream-light);border-color:var(--vc-line)}
+  nav a{border-color:var(--vc-line)}
+}
+@media(prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto}
+}
