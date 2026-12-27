@@ -1574,7 +1574,7 @@ loadApprovedReviews();
 
 
 /* Fathi & Rambo interactive mascots */
-(() => {
+document.addEventListener("DOMContentLoaded", () => {
  const stage=document.getElementById('vcWorld');
  const fathi=document.getElementById('vcFathi');
  const rambo=document.getElementById('vcRambo');
@@ -1648,7 +1648,7 @@ loadApprovedReviews();
  if(orderBtn)orderBtn.addEventListener('click',()=>say('اختار اللي نفسك فيه من المنيو وضيفه للسلة، وأنا ورامبو هنستناك! 😄'));
  place(); requestAnimationFrame(animate);
  setTimeout(()=>say('أهلاً! أنا فتحي وده رامبو… جاهزين نختارلك أحلى حاجة؟ 🐶'),2500);
-})();
+});
 
 
 </script>
