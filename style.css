@@ -1348,3 +1348,21 @@ footer{background:#faf9f5!important;border-color:#ddd8cc!important;color:#777166
 @keyframes vcDance{0%,100%{translate:0 0;rotate:0}25%{translate:0 -8px;rotate:-8deg}50%{translate:0 0;rotate:8deg}75%{translate:0 -8px;rotate:-6deg}}
 @media(max-width:600px){.vc-world{height:145px}.vc-fathi{width:105px;height:155px}.vc-rambo{width:115px;height:110px}.vc-chat{bottom:150px;right:10px}.vc-speech{bottom:120px;font-size:11px}.vc-name-tag{font-size:9px}}
 @media(prefers-reduced-motion:reduce){.vc-person,.vc-person *{animation:none!important}}
+
+/* Character scale and polished 3D-cartoon finish */
+.vc-world{height:132px!important;bottom:8px!important}
+.vc-fathi{width:78px!important;height:116px!important}
+.vc-rambo{width:88px!important;height:79px!important}
+.vc-person-art,.vc-dog-art{overflow:visible;filter:drop-shadow(0 3px 3px rgba(50,39,27,.12))}
+.vc-name-tag{font-size:9px!important;padding:1px 9px!important;border-width:1px!important;bottom:-1px!important}
+.vc-speech{bottom:125px!important;font-size:12px!important}
+.vc-chat{bottom:135px!important}
+.vc-person.dragging{filter:drop-shadow(0 8px 8px rgba(55,51,44,.2))}
+@media(max-width:600px){
+ .vc-world{height:102px!important;bottom:5px!important}
+ .vc-fathi{width:61px!important;height:91px!important}
+ .vc-rambo{width:68px!important;height:61px!important}
+ .vc-name-tag{font-size:8px!important;padding:1px 7px!important}
+ .vc-speech{bottom:96px!important;font-size:11px!important}
+ .vc-chat{bottom:105px!important}
+}
