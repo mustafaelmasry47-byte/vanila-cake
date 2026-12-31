@@ -1282,3 +1282,12 @@ footer{background:#faf9f5!important;border-color:#ddd8cc!important;color:#777166
  nav{background:#faf9f5!important;border-color:#ddd8cc!important}
  nav a{border-color:#ddd8cc!important}
 }
+
+
+/* VANILLA CAKE — cake-shaped cursor on menu items */
+@media (hover: hover) and (pointer: fine) {
+  .product:hover,
+  .product:hover * {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cpath d='M7 20h26v13H7z' fill='%23f3c9a5' stroke='%23765b43' stroke-width='2'/%3E%3Cpath d='M7 20q0-5 6-5t7 5q0-5 7-5t6 5v4H7z' fill='%23fff4e7' stroke='%23765b43' stroke-width='2'/%3E%3Cpath d='M13 15V8m13 7V8' stroke='%23887b65' stroke-width='2.5' stroke-linecap='round'/%3E%3Cpath d='M13 6q-3 3 0 4q3-1 0-4m13 0q-3 3 0 4q3-1 0-4' fill='%23e9a34b'/%3E%3Cpath d='M11 26h18' stroke='%23d49a72' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") 8 5, pointer !important;
+  }
+}
